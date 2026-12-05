@@ -1,0 +1,5 @@
+[Default Applications]
+application/x-ms-dos-executable=pixel-pluse-wine.desktop
+application/x-msdownload=pixel-pluse-wine.desktop
+application/x-msi=pixel-pluse-wine.desktop
+application/vnd.microsoft.portable-executable=pixel-pluse-wine.desktop

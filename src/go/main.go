@@ -6,5 +6,5 @@ import (
 )
 
 func main() {
-	fmt.Printf("Hello! This program was built for %s/%s\n", runtime.GOOS, runtime.GOARCH)
+	fmt.Printf("Pixel Pluse OS app: this program was built for %s/%s\n", runtime.GOOS, runtime.GOARCH)
 }

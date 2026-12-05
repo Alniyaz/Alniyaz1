@@ -1,0 +1,31 @@
+#!/bin/sh
+# Runs INSIDE the new system while the ISO is being built.
+set -e
+
+echo "== Pixel Pluse OS: 32-bit Wine (for 32-bit .exe and most installers) =="
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends wine32:i386
+
+echo "== Pixel Pluse OS: branding =="
+rm -f /etc/os-release
+cat > /etc/os-release <<'OSR'
+PRETTY_NAME="Pixel Pluse OS 1.0"
+NAME="Pixel Pluse OS"
+VERSION_ID="1.0"
+VERSION="1.0 (based on Debian 13 trixie)"
+VERSION_CODENAME=trixie
+ID=pixelpluseos
+ID_LIKE=debian
+HOME_URL="https://github.com/alniyaz/alniyaz1"
+OSR
+printf 'Pixel Pluse OS 1.0 \\n \\l\n\n' > /etc/issue
+echo "Pixel Pluse OS 1.0" > /etc/issue.net
+
+echo "== Pixel Pluse OS: wallpaper =="
+update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+    desktop-background /usr/share/backgrounds/pixel-pluse-os/wallpaper.png 100
+update-alternatives --set desktop-background /usr/share/backgrounds/pixel-pluse-os/wallpaper.png
+
+echo "== Pixel Pluse OS: open .exe files with Wine =="
+update-desktop-database /usr/share/applications || true

@@ -1,0 +1,43 @@
+# ---- Pixel Pluse OS: packages installed in the system ----
+# Live system
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+
+# Desktop (XFCE: light and fast)
+task-xfce-desktop
+lightdm
+network-manager-gnome
+pavucontrol
+
+# Everyday apps
+firefox-esr
+file-roller
+mousepad
+ristretto
+
+# Windows .exe support (wine32 for 32-bit apps is added by the hook)
+wine
+wine64
+wine-binfmt
+fonts-wine
+winetricks
+cabextract
+
+# Graphical installer (install to hard disk)
+calamares
+calamares-settings-debian
+
+# Hardware support
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+
+# Tools
+sudo
+curl
+nano
+htop

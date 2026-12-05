@@ -2,9 +2,9 @@
 
 int main(void) {
 #ifdef _WIN32
-    printf("Hello from Windows (.exe built on Linux)!\n");
+    printf("Hello from Pixel Pluse OS app (Windows .exe)!\n");
 #else
-    printf("Hello from Linux!\n");
+    printf("Hello from Pixel Pluse OS app (Linux)!\n");
 #endif
     return 0;
 }
