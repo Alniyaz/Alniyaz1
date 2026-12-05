@@ -41,3 +41,14 @@ sudo
 curl
 nano
 htop
+
+# POS shop support: printers (CUPS), receipt/thermal printers, serial ports
+cups
+cups-bsd
+cups-client
+system-config-printer
+printer-driver-all
+printer-driver-escpr
+hplip
+ipp-usb
+setserial

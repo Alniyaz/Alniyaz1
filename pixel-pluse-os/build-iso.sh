@@ -28,7 +28,7 @@ lb config \
   --iso-application "$OS_NAME" \
   --iso-volume "PixelPluseOS" \
   --iso-publisher "Pixel Pluse OS project" \
-  --bootappend-live "boot=live components quiet splash hostname=pixel-pluse-os username=pixel user-fullname=Pixel"
+  --bootappend-live "boot=live components quiet splash hostname=pixel-pluse-os username=pixel user-fullname=Pixel user-default-groups=audio,cdrom,dip,floppy,video,plugdev,netdev,powerdev,scanner,bluetooth,lp,lpadmin,dialout"
 
 lb build 2>&1 | tee build.log
 

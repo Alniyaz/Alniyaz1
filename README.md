@@ -6,6 +6,7 @@
 A custom Linux distribution based on Debian 13 (XFCE desktop) that runs Linux apps and Windows `.exe` programs (via Wine).
 
 - **Complete build manual (PDF, 12 phases):** [docs/Pixel-Pluse-OS-Build-Manual.pdf](docs/Pixel-Pluse-OS-Build-Manual.pdf)
+- **POS shop user manual (PDF):** [docs/Pixel-Pluse-OS-POS-User-Manual.pdf](docs/Pixel-Pluse-OS-POS-User-Manual.pdf) - printers, POS print service, RustDesk, counter mode
 - `pixel-pluse-os/` - live-build config and scripts that build the bootable ISO
   - `host-setup.sh` - prepare a Debian 13 build computer
   - `build-iso.sh` - build the ISO (`sudo ./build-iso.sh`)
