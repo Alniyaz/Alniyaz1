@@ -2,83 +2,290 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062e24">
 <title>Quran Suras Player · Pixel Pluse</title>
 <meta name="author" content="Alniyaz · Pixel Pluse">
 <style>
-  :root { --green:#0f6b4f; --green-dark:#0a4d39; --gold:#c9a227; --bg:#f6f4ee; --card:#fff; --text:#1d2b25; --muted:#6b7a72; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:150px; }
-  header { background:var(--green); color:#fff; padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5; box-shadow:0 2px 8px rgba(0,0,0,.15); }
-  header h1 { margin:0 0 4px; font-size:1.4rem; }
-  header .credit { font-size:.8rem; opacity:.85; letter-spacing:.3px; }
-  header .credit b { color:var(--gold); }
-  footer { text-align:center; color:var(--muted); font-size:.8rem; margin:20px 0 0; }
-  header .ar { font-size:1.6rem; color:var(--gold); }
-  .controls { display:flex; gap:8px; max-width:720px; margin:12px auto 0; }
-  .controls input, .controls select { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:none; font-size:1rem; }
-  .controls select { flex:0 0 42%; }
-  main { max-width:720px; margin:16px auto; padding:0 12px; }
-  .sura { display:flex; align-items:center; gap:12px; background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.06); cursor:pointer; }
-  .sura.active { outline:2px solid var(--green); background:#eef7f2; }
-  .num { width:40px; height:40px; flex-shrink:0; border-radius:50%; background:#eef3ef; display:grid; place-items:center; font-weight:700; color:var(--green); }
-  .info { flex:1; min-width:0; }
-  .info .en { font-weight:600; }
-  .info .meta { font-size:.82rem; color:var(--muted); }
-  .arname { font-size:1.35rem; font-family:"Amiri","Scheherazade New","Traditional Arabic",serif; color:var(--green-dark); }
-  .play { width:46px; height:46px; flex-shrink:0; border-radius:50%; border:none; background:var(--green); color:#fff; font-size:1.1rem; cursor:pointer; display:grid; place-items:center; }
-  .play:hover { background:var(--green-dark); }
-  .player { position:fixed; left:0; right:0; bottom:0; background:var(--green-dark); color:#fff; padding:12px 16px 16px; box-shadow:0 -2px 10px rgba(0,0,0,.2); }
-  .player-inner { max-width:720px; margin:0 auto; }
-  .now { text-align:center; font-weight:600; margin-bottom:8px; min-height:1.2em; }
-  .bar { display:flex; align-items:center; gap:8px; font-size:.8rem; }
-  .bar input { flex:1; accent-color:var(--gold); }
-  .btns { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:8px; }
-  .btns button { background:none; border:none; color:#fff; font-size:1.4rem; cursor:pointer; }
-  .btns .main { width:58px; height:58px; border-radius:50%; background:var(--gold); color:var(--green-dark); font-size:1.5rem; }
-  .btns .toggle { font-size:.85rem; opacity:.55; }
-  .btns .toggle.on { opacity:1; color:var(--gold); }
+:root{
+  --gold:#f0cf6a; --gold2:#b8862a; --text:#f4f7f5; --muted:rgba(244,247,245,.62);
+  --stroke:rgba(255,255,255,.22); --blur:saturate(180%) blur(22px);
+  --safe-top:0px; --safe-bottom:0px;
+  --spring:cubic-bezier(.2,.9,.25,1.2); --smooth:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;color:var(--text);background:#03140f;
+  overflow-x:hidden;padding-bottom:calc(200px + var(--safe-bottom));-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+svg{display:block}
+.arabic{font-family:"Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif}
+
+/* ---------- animated background ---------- */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#0d5a45 0%,#062e24 55%,#03140f 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:float 18s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#14b88a;top:-90px;left:-100px;opacity:.55}
+.b2{width:300px;height:300px;background:#f0cf6a;top:38%;right:-130px;opacity:.32;animation-duration:23s}
+.b3{width:380px;height:380px;background:#0e7c8c;bottom:-150px;left:5%;opacity:.5;animation-duration:27s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(45px,60px) scale(1.15)}100%{transform:translate(-35px,25px) scale(.92)}}
+.pattern{position:fixed;inset:0;z-index:-1;opacity:.06;background-size:84px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- liquid glass ---------- */
+.glass{position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--stroke);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.28)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:10;padding:calc(var(--safe-top) + 10px) 12px 6px}
+.head{border-radius:28px;padding:14px 14px 12px;max-width:740px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(40,130,100,.55),rgba(6,46,36,.55))}
+.brand{display:flex;align-items:center;gap:12px;overflow:hidden;max-height:100px;
+  transition:max-height .45s var(--smooth),opacity .35s,margin .45s var(--smooth);margin-bottom:12px}
+header.compact .brand{max-height:0;opacity:0;margin-bottom:0}
+.logo{width:48px;height:48px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),var(--gold2));color:#062e24;box-shadow:0 6px 18px rgba(240,207,106,.35)}
+.brand-text{flex:1;min-width:0}
+.ar-title{font-size:1.05rem;line-height:1.2;
+  background:linear-gradient(90deg,var(--gold),#fff6d6,var(--gold));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.brand h1{margin:0;font-size:1.1rem;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit{font-size:.72rem;color:var(--muted);margin-top:1px;line-height:1.35}
+.credit b{color:var(--gold);font-weight:600}
+.lang{position:relative;display:flex;border-radius:14px;padding:3px;flex-shrink:0}
+.lang .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:11px;
+  background:linear-gradient(145deg,var(--gold),var(--gold2));transition:transform .5s var(--spring)}
+.lang[data-lang="ta"] .pill{transform:translateX(100%)}
+.lang button{position:relative;width:38px;height:30px;font-size:.78rem;font-weight:700;border-radius:11px;transition:color .35s}
+.lang button.on{color:#062e24}
+.controls{display:flex;gap:8px}
+.field{flex:1;min-width:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;
+  transition:box-shadow .3s,border-color .3s}
+.field:focus-within{border-color:rgba(240,207,106,.7);box-shadow:0 0 0 3px rgba(240,207,106,.18),inset 0 1px 0 rgba(255,255,255,.4)}
+.field input,.field select{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font-size:.95rem;height:100%;font-family:inherit}
+.field input::placeholder{color:var(--muted)}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.field select option{background:#0b3a2e;color:#fff}
+.field.sel{flex:0 0 44%}
+.tabs{position:relative;display:flex;margin-top:10px;border-radius:16px;padding:4px}
+.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;
+  background:linear-gradient(145deg,rgba(240,207,106,.95),rgba(184,134,42,.95));box-shadow:0 4px 14px rgba(240,207,106,.35);
+  transition:transform .5s var(--spring)}
+.tabs[data-tab="local"] .pill{transform:translateX(100%)}
+.tabs button{position:relative;flex:1;height:36px;border-radius:12px;font-weight:600;font-size:.88rem;transition:color .35s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.tabs button.on{color:#062e24}
+
+/* ---------- list ---------- */
+main{max-width:740px;margin:8px auto 0;padding:0 12px}
+.sura{display:flex;align-items:center;gap:12px;border-radius:22px;padding:11px 12px;margin-bottom:10px;cursor:pointer;
+  animation:rise .6s var(--spring) both;transition:transform .3s var(--spring),border-color .4s,box-shadow .4s}
+.sura:active{transform:scale(.975)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.sura.leaving{animation:leave .35s var(--smooth) forwards}
+@keyframes leave{to{opacity:0;transform:translateX(60px) scale(.9);margin-bottom:-70px}}
+.sura.active{border-color:rgba(240,207,106,.75);
+  box-shadow:0 0 0 1px rgba(240,207,106,.3),0 0 30px rgba(240,207,106,.22),inset 0 1px 0 rgba(255,255,255,.4),0 12px 32px rgba(0,0,0,.28)}
+.sura.just{animation:pop .7s var(--spring)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+.num{width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-weight:700;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:var(--gold)}
+.eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;border-radius:2px;background:var(--gold);animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.sura.playing .num span{display:none}
+.sura.playing .eq{display:flex}
+.info{flex:1;min-width:0}
+.info .en{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .meta{font-size:.8rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arname{font-size:1.4rem;color:#fff3cf;flex-shrink:0}
+.play{width:46px;height:46px;flex-shrink:0;border-radius:50%;position:relative;overflow:hidden;color:#062e24;
+  background:radial-gradient(circle at 30% 25%,#fff3c4 0%,var(--gold) 35%,var(--gold2) 100%);
+  box-shadow:0 6px 16px rgba(240,207,106,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.ico{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s var(--spring),opacity .3s}
+.ico.pa{opacity:0;transform:scale(.3) rotate(90deg)}
+.main.playing .ico.pl,.sura.playing .play .ico.pl{opacity:0;transform:scale(.3) rotate(-90deg)}
+.main.playing .ico.pa,.sura.playing .play .ico.pa{opacity:1;transform:none}
+.del{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:var(--muted)}
+.add{width:100%;border-radius:20px;padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:650;color:var(--gold);animation:rise .6s var(--spring) both}
+.empty{text-align:center;color:var(--muted);padding:40px 20px;line-height:1.6;animation:rise .6s var(--spring) both}
+.empty .big{font-size:2.6rem;margin-bottom:8px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin:24px 0 8px}
+footer b{color:var(--gold);font-weight:600}
+
+/* ---------- press + ripple (every action) ---------- */
+.fx{transition:transform .25s var(--spring),box-shadow .3s,background .3s,color .3s}
+.fx:active{transform:scale(.88)}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.5);pointer-events:none;animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.i18n-swap{animation:langSwap .5s var(--spring)}
+@keyframes langSwap{0%{opacity:0;transform:translateY(8px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+
+/* ---------- player ---------- */
+.player{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-bottom));z-index:20;border-radius:30px;
+  padding:14px 18px 12px;max-width:740px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(40,130,100,.6),rgba(6,46,36,.62));animation:dock .8s var(--spring) both .2s}
+@keyframes dock{from{transform:translateY(140%)}to{transform:none}}
+.player.flip{animation:flip .75s var(--spring)}
+@keyframes flip{0%{transform:perspective(700px) rotateX(0)}40%{transform:perspective(700px) rotateX(18deg) scale(.97)}100%{transform:perspective(700px) rotateX(0)}}
+.now{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.now.swap .now-text,.now.swap #nowAr{animation:titleIn .6s var(--spring)}
+.now.swap.back .now-text,.now.swap.back #nowAr{animation-name:titleInBack}
+@keyframes titleIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes titleInBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.now-text{flex:1;min-width:0}
+#nowTitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nowSub{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nowAr{font-size:1.35rem;color:var(--gold)}
+.bar{display:flex;align-items:center;gap:10px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#seek{--p:0%;flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--gold) 0%,#fff1bf var(--p),rgba(255,255,255,.18) var(--p))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 4px rgba(240,207,106,.35),0 0 14px rgba(240,207,106,.8);transition:transform .2s var(--spring)}
+#seek:active::-webkit-slider-thumb{transform:scale(1.35)}
+#seek::-moz-range-thumb{width:16px;height:16px;border:none;border-radius:50%;background:#fff}
+.btns{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 4px}
+.ctl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff}
+.ctl.tg{color:rgba(255,255,255,.45)}
+.ctl.tg.on{color:var(--gold);background:rgba(240,207,106,.14);box-shadow:0 0 16px rgba(240,207,106,.3)}
+.main{width:66px;height:66px;border-radius:50%;position:relative;color:#062e24;
+  background:radial-gradient(circle at 30% 25%,#fff3c4 0%,var(--gold) 35%,var(--gold2) 100%);
+  box-shadow:0 10px 26px rgba(240,207,106,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.main::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(240,207,106,.6);opacity:0;pointer-events:none}
+body.is-playing .main::after{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.main.loading::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- sura switch splash (exclusive transition) ---------- */
+#splash{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+#splash .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(240,207,106,.18),rgba(3,20,15,.55) 60%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0}
+#splash .ring{position:absolute;width:180px;height:180px;border-radius:50%;border:2px solid var(--gold);opacity:0;box-shadow:0 0 40px rgba(240,207,106,.6)}
+#splash .ring.r2{border-width:1px}
+#splash .star{position:absolute;width:150px;height:150px;opacity:0;color:var(--gold)}
+#splash .dots{position:absolute;inset:0}
+#splash .dots i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);opacity:0}
+#splash .card{position:relative;text-align:center;border-radius:30px;padding:26px 34px 22px;min-width:230px;opacity:0;
+  background:linear-gradient(135deg,rgba(40,130,100,.7),rgba(6,46,36,.75))}
+#splash .sp-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+#splash .sp-ar{font-size:3.2rem;line-height:1.5;color:#fff7dc;text-shadow:0 0 24px rgba(240,207,106,.6)}
+#splash .sp-en{font-weight:700;font-size:1.05rem}
+#splash .sp-meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+#splash.show{visibility:visible}
+#splash.show .veil{animation:veil 1.6s var(--smooth) forwards}
+#splash.show .card{animation:card 1.6s var(--spring) forwards}
+#splash.show .ring{animation:ring 1.3s var(--smooth) forwards}
+#splash.show .ring.r2{animation-delay:.18s}
+#splash.show .star{animation:star 1.6s var(--smooth) forwards}
+#splash.show .dots i{animation:dot 1.1s var(--smooth) forwards .1s}
+@keyframes veil{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes card{0%{opacity:0;transform:scale(.55) translateY(30px)}28%{opacity:1;transform:scale(1)}
+  72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08) translateY(-30px)}}
+@keyframes ring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(3.2)}}
+@keyframes star{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:.35;transform:scale(1.9) rotate(60deg)}100%{opacity:0;transform:scale(2.6) rotate(140deg)}}
+@keyframes dot{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-150px) scale(.4)}}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);z-index:50;border-radius:18px;padding:11px 18px;font-size:.88rem;font-weight:600;
+  transform:translate(-50%,-180%);transition:transform .5s var(--spring);max-width:86vw;text-align:center;
+  background:linear-gradient(135deg,rgba(16,70,55,.88),rgba(6,46,36,.82))}
+#toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="ar">القرآن الكريم</div>
-  <h1>Quran Suras Player</h1>
-  <div class="credit">by <b>Pixel Pluse</b> · Created by Alniyaz</div>
-  <div class="controls">
-    <input id="search" type="search" placeholder="Search sura (name or number)…">
-    <select id="reciter" title="Reciter">
-      <option value="ar.alafasy">Mishary Alafasy</option>
-      <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
-      <option value="ar.husary">Mahmoud Al-Husary</option>
-      <option value="ar.minshawi">Al-Minshawi</option>
-      <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
-      <option value="ar.saoodshuraym">Saud Al-Shuraim</option>
-      <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
-    </select>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="pattern"></div>
+
+<header id="header">
+  <div class="head glass">
+    <div class="brand">
+      <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11.75,3 A9,9 0 1,0 20.43,15.15 A7.5,7.5 0 1,1 11.75,3 Z"/></svg></div>
+      <div class="brand-text">
+        <div class="ar-title arabic">القرآن الكريم</div>
+        <h1 data-i18n="appTitle">Quran Suras Player</h1>
+        <div class="credit" data-i18n-html="credit"></div>
+      </div>
+      <div class="lang glass" id="lang" data-lang="en">
+        <div class="pill"></div>
+        <button class="on" data-l="en">EN</button>
+        <button data-l="ta">த</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="field glass">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" autocomplete="off">
+      </label>
+      <label class="field glass sel">
+        <select id="reciter">
+          <option value="ar.alafasy">Mishary Alafasy</option>
+          <option value="ar.abdulbasitmurattal">Abdul Basit</option>
+          <option value="ar.husary">Al-Husary</option>
+          <option value="ar.minshawi">Al-Minshawi</option>
+          <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+          <option value="ar.saoodshuraym">Saud Al-Shuraim</option>
+          <option value="ar.abdurrahmaansudais">As-Sudais</option>
+        </select>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"><path d="M6 9l6 6 6-6"/></svg>
+      </label>
+    </div>
+    <div class="tabs glass" id="tabs" data-tab="online">
+      <div class="pill"></div>
+      <button class="on" data-t="online" data-i18n="allSuras">All Suras</button>
+      <button data-t="local"><span data-i18n="myDownloads">My Downloads</span><span id="localCount"></span></button>
+    </div>
   </div>
 </header>
 
-<main><div id="list"></div><footer>© <span id="year"></span> Pixel Pluse · Created by Alniyaz</footer></main>
+<main>
+  <div id="list"></div>
+  <footer>© <span id="year"></span> <span data-i18n-html="credit"></span></footer>
+</main>
 
-<div class="player">
-  <div class="player-inner">
-    <div class="now" id="now">Choose a sura to play</div>
-    <div class="bar">
-      <span id="cur">0:00</span>
-      <input id="seek" type="range" min="0" max="100" value="0" step="0.1">
-      <span id="dur">0:00</span>
-    </div>
-    <div class="btns">
-      <button class="toggle" id="repeat" title="Repeat sura">🔁</button>
-      <button id="prev" title="Previous sura">⏮</button>
-      <button class="main" id="playPause" title="Play / Pause">▶</button>
-      <button id="next" title="Next sura">⏭</button>
-      <button class="toggle on" id="auto" title="Auto-play next sura">⤵</button>
-    </div>
+<div class="player glass" id="player">
+  <div class="now" id="now">
+    <div class="now-text"><div id="nowTitle"></div><div id="nowSub"></div></div>
+    <div id="nowAr" class="arabic"></div>
+  </div>
+  <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1"><span id="dur">0:00</span></div>
+  <div class="btns">
+    <button class="ctl tg fx" id="repeat"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+    <button class="ctl fx" id="prev"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+    <button class="main fx" id="playPause"></button>
+    <button class="ctl fx" id="next"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    <button class="ctl tg on fx" id="auto"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm10 0v6l5-3z"/></svg></button>
   </div>
 </div>
 
+<div id="splash">
+  <div class="veil"></div>
+  <svg class="star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="16"/></svg>
+  <div class="ring"></div><div class="ring r2"></div>
+  <div class="dots"></div>
+  <div class="card glass">
+    <div class="sp-label" data-i18n="nowPlaying">Now playing</div>
+    <div class="sp-ar arabic" id="spAr"></div>
+    <div class="sp-en" id="spEn"></div>
+    <div class="sp-meta" id="spMeta"></div>
+  </div>
+</div>
+
+<div id="toast" class="glass"></div>
+<input id="filePick" type="file" accept="audio/*" multiple hidden>
 <audio id="audio" preload="none"></audio>
 
 <script>
@@ -124,68 +331,316 @@ const SURAS = [
 ["الفلق","Al-Falaq","The Daybreak",5],["الناس","An-Nas","Mankind",6]
 ];
 
+// Tamil sura names and meanings (same order as SURAS)
+const TA_NAMES = ["அல்ஃபாத்திஹா","அல்பகரா","ஆலு இம்ரான்","அந்நிஸா","அல்மாயிதா","அல்அன்ஆம்","அல்அஃராஃப்","அல்அன்ஃபால்","அத்தவ்பா","யூனுஸ்","ஹூது","யூஸுஃப்","அர்ரஅது","இப்ராஹீம்","அல்ஹிஜ்ர்","அந்நஹ்ல்","அல்இஸ்ரா","அல்கஹ்ஃப்","மர்யம்","தாஹா","அல்அன்பியா","அல்ஹஜ்","அல்முஃமினூன்","அந்நூர்","அல்ஃபுர்கான்","அஷ்ஷுஅரா","அந்நம்ல்","அல்கஸஸ்","அல்அன்கபூத்","அர்ரூம்","லுக்மான்","அஸ்ஸஜ்தா","அல்அஹ்ஸாப்","ஸபா","ஃபாத்திர்","யாஸீன்","அஸ்ஸாஃப்பாத்","ஸாத்","அஸ்ஸுமர்","அல்முஃமின்","ஃபுஸ்ஸிலத்","அஷ்ஷூரா","அஸ்ஸுக்ருஃப்","அத்துகான்","அல்ஜாஸியா","அல்அஹ்காஃப்","முஹம்மது","அல்ஃபத்ஹ்","அல்ஹுஜுராத்","காஃப்","அத்தாரியாத்","அத்தூர்","அந்நஜ்ம்","அல்கமர்","அர்ரஹ்மான்","அல்வாகிஆ","அல்ஹதீத்","அல்முஜாதலா","அல்ஹஷ்ர்","அல்மும்தஹினா","அஸ்ஸஃப்","அல்ஜுமுஆ","அல்முனாஃபிகூன்","அத்தஃகாபுன்","அத்தலாக்","அத்தஹ்ரீம்","அல்முல்க்","அல்கலம்","அல்ஹாக்கா","அல்மஆரிஜ்","நூஹ்","அல்ஜின்னு","அல்முஸ்ஸம்மில்","அல்முத்தஸ்ஸிர்","அல்கியாமா","அல்இன்ஸான்","அல்முர்ஸலாத்","அந்நபா","அந்நாஸிஆத்","அபஸ","அத்தக்வீர்","அல்இன்ஃபிதார்","அல்முதஃப்ஃபிஃபீன்","அல்இன்ஷிகாக்","அல்புரூஜ்","அத்தாரிக்","அல்அஃலா","அல்ஃகாஷியா","அல்ஃபஜ்ர்","அல்பலத்","அஷ்ஷம்ஸ்","அல்லைல்","அள்ளுஹா","அஷ்ஷரஹ்","அத்தீன்","அல்அலக்","அல்கத்ர்","அல்பய்யினா","அஸ்ஸில்ஸால்","அல்ஆதியாத்","அல்காரிஆ","அத்தகாஸுர்","அல்அஸ்ர்","அல்ஹுமஸா","அல்ஃபீல்","குறைஷ்","அல்மாஊன்","அல்கவ்ஸர்","அல்காஃபிரூன்","அந்நஸ்ர்","அல்மஸத்","அல்இக்லாஸ்","அல்ஃபலக்","அந்நாஸ்"];
+const TA_MEANINGS = ["தோற்றுவாய்","பசு மாடு","இம்ரானின் குடும்பம்","பெண்கள்","உணவு விரிப்பு","கால்நடைகள்","சிகரங்கள்","போரில் கிடைத்த பொருட்கள்","பாவமன்னிப்பு","யூனுஸ் நபி","ஹூது நபி","யூஸுஃப் நபி","இடி","இப்ராஹீம் நபி","பாறைப் பகுதி","தேனீ","இரவுப் பயணம்","குகை","மர்யம்","தாஹா","நபிமார்கள்","ஹஜ்","நம்பிக்கையாளர்கள்","ஒளி","பிரித்தறிவிப்பது","கவிஞர்கள்","எறும்பு","வரலாறுகள்","சிலந்தி","ரோமர்கள்","லுக்மான்","சிரம் பணிதல்","கூட்டுப் படைகள்","ஸபா","படைப்பவன்","யாஸீன்","அணிவகுப்போர்","ஸாத் எழுத்து","கூட்டங்கள்","மன்னிப்பவன்","விவரிக்கப்பட்டது","ஆலோசனை","தங்க அலங்காரம்","புகை","முழந்தாளிடுதல்","மணல் குன்றுகள்","முஹம்மது நபி","வெற்றி","அறைகள்","காஃப் எழுத்து","புழுதி பரத்தும் காற்றுகள்","தூர் மலை","நட்சத்திரம்","சந்திரன்","அளவற்ற அருளாளன்","நிகழ்ந்தே தீரும் நிகழ்ச்சி","இரும்பு","தர்க்கித்த பெண்","வெளியேற்றம்","சோதிக்கப்படும் பெண்","அணிவகுப்பு","ஜும்ஆ (வெள்ளிக்கிழமை)","நயவஞ்சகர்கள்","நஷ்டம் வெளிப்படும் நாள்","விவாகரத்து","விலக்குதல்","ஆட்சி","எழுதுகோல்","நிச்சயமான நிகழ்வு","உயர் வழிகள்","நூஹ் நபி","ஜின்கள்","ஆடை போர்த்தியவர்","போர்வை போர்த்தியவர்","மறுமை நாள்","மனிதன்","அனுப்பப்படுபவை","பெரும் செய்தி","பறிப்பவர்கள்","கடுகடுத்தார்","சுருட்டுதல்","பிளந்து போதல்","அளவு குறைப்பவர்கள்","பிளவுபடுதல்","நட்சத்திர மண்டலங்கள்","இரவில் வருவது","மிக உயர்ந்தவன்","சூழ்ந்து கொள்வது","விடியற்காலை","நகரம்","சூரியன்","இரவு","முற்பகல்","விரிவாக்கம்","அத்தி","இரத்தக் கட்டி","மகத்துவம்","தெளிவான சான்று","நிலநடுக்கம்","விரைந்து செல்லும் குதிரைகள்","திடுக்கிடச் செய்யும் நிகழ்வு","பெருக்க ஆசை","காலம்","புறம் பேசுபவன்","யானை","குறைஷிகள்","சிறு உதவிகள்","அபரிமிதமான நன்மை","இறைமறுப்பாளர்கள்","உதவி","ஈச்ச நார்","ஏகத்துவம்","அதிகாலை","மனிதர்கள்"];
+
+/* ---------- English / Tamil interface ---------- */
+const I18N = {
+  en: {
+    appTitle:"Quran Suras Player", credit:"by <b>Pixel Pluse</b> · Created by Alniyaz",
+    search:"Search sura…", allSuras:"All Suras", myDownloads:"My Downloads", ayahs:"ayahs",
+    choose:"Choose a sura to play", tapAny:"Tap ▶ on any sura", loading:"Loading…", nowPlaying:"Now playing",
+    addFiles:"Add audio files from phone", emptyLocal:"Your downloaded suras will appear here.<br>Tap <b>Add audio files</b> and pick your MP3s.",
+    noMatch:"No sura matches", localFile:"Local file", nothing:"Nothing to play here yet",
+    loadError:"Could not load audio — check your connection", added:n => `Added ${n} file${n > 1 ? "s" : ""} to My Downloads`,
+    already:"Those files are already added", removed:"Removed from My Downloads",
+    repeatOn:"Repeat sura: On", repeatOff:"Repeat sura: Off", autoOn:"Auto-play next sura: On", autoOff:"Auto-play next sura: Off",
+    reciter:"Reciter", langSet:"Language: English", repeat:"Repeat sura", prev:"Previous", next:"Next", playPause:"Play / Pause", auto:"Auto-play next", remove:"Remove"
+  },
+  ta: {
+    appTitle:"குர்ஆன் சூரா பிளேயர்", credit:"<b>Pixel Pluse</b> வழங்கும் · உருவாக்கியவர் Alniyaz",
+    search:"சூராவைத் தேடுக…", allSuras:"அனைத்து சூராக்கள்", myDownloads:"என் பதிவிறக்கங்கள்", ayahs:"வசனங்கள்",
+    choose:"இயக்க ஒரு சூராவைத் தேர்ந்தெடுக்கவும்", tapAny:"ஏதேனும் சூராவில் ▶ ஐத் தட்டவும்", loading:"ஏற்றுகிறது…", nowPlaying:"இப்போது ஒலிக்கிறது",
+    addFiles:"ஆடியோ கோப்புகளைச் சேர்க்கவும்", emptyLocal:"நீங்கள் பதிவிறக்கிய சூராக்கள் இங்கே தோன்றும்.<br><b>ஆடியோ கோப்புகளைச் சேர்</b> என்பதைத் தட்டி உங்கள் MP3 கோப்புகளைத் தேர்ந்தெடுக்கவும்.",
+    noMatch:"பொருந்தும் சூரா இல்லை", localFile:"சாதனக் கோப்பு", nothing:"இங்கே இயக்க எதுவும் இல்லை",
+    loadError:"ஆடியோவை ஏற்ற முடியவில்லை — இணைய இணைப்பைச் சரிபார்க்கவும்", added:n => `என் பதிவிறக்கங்களில் ${n} கோப்பு${n > 1 ? "கள்" : ""} சேர்க்கப்பட்டது`,
+    already:"இந்தக் கோப்புகள் ஏற்கனவே சேர்க்கப்பட்டுள்ளன", removed:"என் பதிவிறக்கங்களிலிருந்து நீக்கப்பட்டது",
+    repeatOn:"சூராவை மீண்டும் இயக்கு: ஆன்", repeatOff:"சூராவை மீண்டும் இயக்கு: ஆஃப்", autoOn:"அடுத்த சூரா தானாக: ஆன்", autoOff:"அடுத்த சூரா தானாக: ஆஃப்",
+    reciter:"ஓதுபவர்", langSet:"மொழி: தமிழ்", repeat:"மீண்டும் இயக்கு", prev:"முந்தையது", next:"அடுத்தது", playPause:"இயக்கு / இடைநிறுத்து", auto:"அடுத்தது தானாக", remove:"நீக்கு"
+  }
+};
+let lang = localStorage.lang === "ta" ? "ta" : "en";
+const t = (k, ...a) => { const v = I18N[lang][k] ?? I18N.en[k]; return typeof v === "function" ? v(...a) : v; };
+
 const $ = id => document.getElementById(id);
-const audio = $("audio"), list = $("list"), playPause = $("playPause");
-let current = null;            // index 0..113
-let autoNext = true, repeat = false;
+const NATIVE = window.AndroidPlayer || null;   // present inside the Android app
+const audio = $("audio");
+const ICONS = `<span class="ico pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+               <span class="ico pa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></span>`;
+$("playPause").innerHTML = ICONS.replace(/width="22" height="22"/g, 'width="30" height="30"');
+$("splash").querySelector(".dots").innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join("");
 
-const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}` : "0:00";
-const urlFor = i => `https://cdn.islamic.network/quran/audio-surah/128/${$("reciter").value}/${i+1}.mp3`;
+const state = { tab:"online", queue:[], index:-1, playing:false, loading:false, pos:0, dur:0, repeat:false, autoNext:true, error:false };
+let local = [];                       // [{id, uri, name}]
+try { if (NATIVE) local = JSON.parse(localStorage.localFiles || "[]"); } catch (e) {}
+const rowEls = new Map();
+let dragging = false, lastKey = null, lastIndex = -1, toastTimer = null, splashTimer = null, quietSwitch = false;
 
-function render(filter = "") {
-  const f = filter.trim().toLowerCase();
-  list.innerHTML = "";
-  SURAS.forEach(([ar, en, meaning, ayahs], i) => {
-    if (f && !(`${i+1}`===f || en.toLowerCase().includes(f) || meaning.toLowerCase().includes(f) || ar.includes(filter.trim()))) return;
+const fmt = s => isFinite(s) && s > 0 ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}` : "0:00";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const reciterName = () => $("reciter").selectedOptions[0].textContent;
+const urlFor = n => `https://cdn.islamic.network/quran/audio-surah/128/${$("reciter").value}/${n}.mp3`;
+const haptic = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
+const activeKey = () => state.queue[state.index]?.key;
+const suraName = i => lang === "ta" ? TA_NAMES[i] : SURAS[i][1];        // i = 0..113
+const suraMeaning = i => lang === "ta" ? TA_MEANINGS[i] : SURAS[i][2];
+const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+/* ---------- items ---------- */
+function onlineItems() {
+  return SURAS.map(([ar, en, meaning, ayahs], i) =>
+    ({ key:"o"+(i+1), num:i+1, title:suraName(i), en, ta:TA_NAMES[i], meaning:suraMeaning(i), ayahs, ar, url:urlFor(i+1) }));
+}
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+const CORES = SURAS.map(s => norm(s[1].replace(/^(al|an|ar|as|at|ash|ad|adh|az)-/i, "")));
+function matchSura(name) {          // "001.mp3", "36 Yasin.mp3", "Surah Al-Mulk.mp3" -> sura number
+  const base = name.replace(/\.[a-z0-9]+$/i, "");
+  const m = base.match(/\d{1,3}/);
+  if (m && +m[0] >= 1 && +m[0] <= 114) return +m[0];
+  const b = norm(base); let best = null, len = 0;
+  CORES.forEach((c, i) => { if (c.length >= 3 && b.includes(c) && c.length > len) { best = i + 1; len = c.length; } });
+  return best;
+}
+function localItems() {
+  return local.map(f => {
+    const n = matchSura(f.name);
+    return { key:"l"+f.id, id:f.id, local:true, num:n, url:f.uri, file:f.name,
+             title: n ? suraName(n-1) : f.name.replace(/\.[a-z0-9]+$/i, ""), ar: n ? SURAS[n-1][0] : "",
+             en: n ? SURAS[n-1][1] : "", ta: n ? TA_NAMES[n-1] : "" };
+  }).sort((a, b) => (a.num ?? 999) - (b.num ?? 999) || a.title.localeCompare(b.title));
+}
+const metaOf = it => it.local ? (it.num ? it.file : t("localFile")) : `${it.meaning} · ${it.ayahs} ${t("ayahs")}`;
+const currentItems = () => state.tab === "online" ? onlineItems() : localItems();
+
+/* ---------- rendering ---------- */
+function applyLang(animate) {
+  document.documentElement.lang = lang;
+  $("lang").dataset.lang = lang;
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); if (animate) restart(el, "i18n-swap"); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); if (animate) restart(el, "i18n-swap"); });
+  $("search").placeholder = t("search");
+  $("reciter").title = t("reciter");
+  [["repeat","repeat"],["prev","prev"],["next","next"],["playPause","playPause"],["auto","auto"]].forEach(([id, k]) => $(id).title = $(id).ariaLabel = t(k));
+}
+function render() {
+  const raw = $("search").value.trim(), f = raw.toLowerCase();
+  const items = currentItems(), list = $("list");
+  list.innerHTML = ""; rowEls.clear();
+  $("localCount").textContent = local.length ? ` (${local.length})` : "";
+  if (state.tab === "local") {
+    const add = document.createElement("button");
+    add.className = "add glass fx";
+    add.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> ${t("addFiles")}`;
+    add.onclick = addFiles;
+    list.appendChild(add);
+    if (!local.length) {
+      list.insertAdjacentHTML("beforeend", `<div class="empty"><div class="big">🎧</div>${t("emptyLocal")}</div>`);
+      return updateRows();
+    }
+  }
+  let shown = 0;
+  items.forEach((it, i) => {
+    const meta = metaOf(it);
+    if (f && !(String(it.num) === f || [it.title, it.en, it.ta, meta].some(v => v && v.toLowerCase().includes(f)) || (raw && it.ar.includes(raw)))) return;
     const row = document.createElement("div");
-    row.className = "sura" + (i === current ? " active" : "");
+    row.className = "sura glass";
+    row.style.animationDelay = Math.min(shown++, 14) * 40 + "ms";
     row.innerHTML = `
-      <div class="num">${i+1}</div>
-      <div class="info"><div class="en">${en}</div><div class="meta">${meaning} · ${ayahs} ayahs</div></div>
-      <div class="arname">${ar}</div>
-      <button class="play" aria-label="Play ${en}">${i === current && !audio.paused ? "⏸" : "▶"}</button>`;
-    row.onclick = () => (i === current ? toggle() : play(i));
-    list.appendChild(row);
+      <div class="num"><span>${it.num ?? "♪"}</span><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+      <div class="info"><div class="en">${esc(it.title)}</div><div class="meta">${esc(meta)}</div></div>
+      ${it.ar ? `<div class="arname arabic">${it.ar}</div>` : ""}
+      ${it.local ? `<button class="del fx" aria-label="${t("remove")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>` : ""}
+      <button class="play fx" aria-label="${esc(it.title)}">${ICONS}</button>`;
+    row.onclick = e => {
+      if (e.target.closest(".del")) return removeLocal(it.id, row);
+      if (it.key === activeKey()) toggle(); else playFrom(items, i, true);
+    };
+    list.appendChild(row); rowEls.set(it.key, row);
+  });
+  if (!shown && items.length) list.insertAdjacentHTML("beforeend", `<div class="empty">${t("noMatch")} “${esc(raw)}”</div>`);
+  updateRows();
+}
+function updateRows() {
+  const k = activeKey();
+  rowEls.forEach((el, key) => {
+    el.classList.toggle("active", key === k);
+    el.classList.toggle("playing", key === k && state.playing);
   });
 }
+function updatePlayer() {
+  const it = state.queue[state.index], key = it?.key;
+  if (key !== lastKey) onSwitch(it, state.index < lastIndex);
+  lastKey = key; lastIndex = state.index;
+  $("nowTitle").textContent = it ? (it.num ? `${it.num}. ${it.title}` : it.title) : t("choose");
+  $("nowAr").textContent = it?.ar || "";
+  $("nowSub").textContent = it ? (state.error ? t("loadError") : state.loading && state.playing ? t("loading") : it.local ? t("myDownloads") : reciterName()) : t("tapAny");
+  document.body.classList.toggle("is-playing", state.playing);
+  $("playPause").classList.toggle("playing", state.playing);
+  $("playPause").classList.toggle("loading", state.playing && state.loading);
+  $("cur").textContent = fmt(state.pos); $("dur").textContent = fmt(state.dur);
+  if (!dragging) {
+    const p = state.dur ? state.pos / state.dur * 100 : 0;
+    $("seek").value = p; $("seek").style.setProperty("--p", p + "%");
+  }
+}
+const refresh = () => { updateRows(); updatePlayer(); };
 
-function play(i) {
-  current = i;
-  audio.src = urlFor(i);
-  audio.play().catch(() => {});
-  $("now").textContent = `${i+1}. ${SURAS[i][1]} — ${SURAS[i][0]}`;
-  render($("search").value);
+/* exclusive sura-switch animation: splash card + gold rings + star burst, player flip, title slide, row pop */
+function onSwitch(it, back) {
+  if (!it) return;
+  const now = $("now"); now.classList.toggle("back", back); restart(now, "swap");
+  if (quietSwitch) { quietSwitch = false; return; }
+  restart($("player"), "flip");
+  const row = rowEls.get(it.key);
+  if (row) { restart(row, "just"); row.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  $("spAr").textContent = it.ar || "♪";
+  $("spEn").textContent = it.num ? `${it.num} · ${it.title}` : it.title;
+  $("spMeta").textContent = it.local ? t("myDownloads") : `${it.meaning} · ${it.ayahs} ${t("ayahs")}`;
+  const sp = $("splash"); restart(sp, "show");
+  clearTimeout(splashTimer); splashTimer = setTimeout(() => sp.classList.remove("show"), 1700);
 }
 
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+/* ---------- playback ---------- */
+function sendQueue(items, i, autoplay) {
+  NATIVE.setQueue(JSON.stringify(items.map(x => ({
+    url: x.url, title: x.num ? `${x.num}. ${x.title}` : x.title,
+    subtitle: x.local ? t("myDownloads") : reciterName() }))), i, autoplay);
+}
+function playFrom(items, i, userTap) {
+  if (!items.length) return toast(t("nothing"));
+  state.queue = items; state.index = i; state.error = false;
+  localStorage.qTab = items[0].local ? "local" : "online";
+  if (NATIVE) { sendQueue(items, i, true); state.playing = true; state.loading = true; state.pos = 0; state.dur = 0; }
+  else { audio.src = items[i].url; audio.play().catch(() => {}); }
+  if (userTap) haptic();
+  refresh();
+}
 function toggle() {
-  if (current === null) return play(0);
-  audio.paused ? audio.play() : audio.pause();
+  if (state.index < 0) return playFrom(currentItems(), 0, true);
+  haptic();
+  if (NATIVE) NATIVE.toggle(); else audio.paused ? audio.play().catch(() => {}) : audio.pause();
+}
+function step(d) {
+  if (state.index < 0) return playFrom(currentItems(), 0, true);
+  haptic();
+  if (NATIVE) return d > 0 ? NATIVE.next() : NATIVE.prev();
+  if (d < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
+  const n = state.index + d;
+  if (n >= 0 && n < state.queue.length) playFrom(state.queue, n);
 }
 
-playPause.onclick = toggle;
-$("prev").onclick = () => play(current === null || current === 0 ? 0 : current - 1);
-$("next").onclick = () => play(current === null ? 0 : (current + 1) % 114);
-$("repeat").onclick = e => { repeat = !repeat; e.currentTarget.classList.toggle("on", repeat); };
-$("auto").onclick = e => { autoNext = !autoNext; e.currentTarget.classList.toggle("on", autoNext); };
-$("search").oninput = e => render(e.target.value);
-$("reciter").onchange = () => { localStorage.reciter = $("reciter").value; if (current !== null) play(current); };
-
-audio.onplay = audio.onpause = () => { playPause.textContent = audio.paused ? "▶" : "⏸"; render($("search").value); };
-audio.ontimeupdate = () => {
-  $("cur").textContent = fmt(audio.currentTime);
-  $("dur").textContent = fmt(audio.duration);
-  if (audio.duration) $("seek").value = audio.currentTime / audio.duration * 100;
-};
-$("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+// browser player
+audio.onplaying = () => { state.playing = true; state.loading = false; refresh(); };
+audio.onplay = () => { state.playing = true; refresh(); };
+audio.onwaiting = () => { state.loading = true; updatePlayer(); };
+audio.onpause = () => { state.playing = false; refresh(); };
+audio.ontimeupdate = () => { state.pos = audio.currentTime; state.dur = audio.duration || 0; updatePlayer(); };
 audio.onended = () => {
-  if (repeat) play(current);
-  else if (autoNext && current < 113) play(current + 1);
+  if (state.repeat) { audio.currentTime = 0; audio.play(); }
+  else if (state.autoNext && state.index + 1 < state.queue.length) playFrom(state.queue, state.index + 1);
+  else { state.playing = false; refresh(); }
 };
-audio.onerror = () => { if (current !== null) $("now").textContent = "Could not load audio — check your internet connection."; };
+audio.onerror = () => { if (state.index >= 0 && audio.getAttribute("src")) { state.error = true; state.playing = false; toast(t("loadError")); refresh(); } };
 
+// Android player → page
+window.__nativeState = s => {
+  if (!state.queue.length && s.index >= 0) { state.queue = localStorage.qTab === "local" ? localItems() : onlineItems(); quietSwitch = true; }
+  state.index = s.index; state.playing = s.playing; state.loading = s.loading;
+  state.pos = s.pos / 1000; state.dur = s.dur / 1000;
+  if (s.error && !state.error) toast(t("loadError"));
+  state.error = !!s.error;
+  refresh();
+};
+window.__setInsets = (top, bottom) => {
+  document.documentElement.style.setProperty("--safe-top", top + "px");
+  document.documentElement.style.setProperty("--safe-bottom", bottom + "px");
+};
+
+/* ---------- local files ---------- */
+function addFiles() { haptic(); if (NATIVE) NATIVE.pickFiles(); else $("filePick").click(); }
+function addLocal(files) {
+  let added = 0;
+  files.forEach(f => { if (!local.some(x => x.uri === f.uri)) { local.push({ id: uid(), uri: f.uri, name: f.name }); added++; } });
+  if (NATIVE) localStorage.localFiles = JSON.stringify(local);
+  toast(added ? t("added", added) : t("already"));
+  setTab("local", true);
+}
+window.__filesPicked = files => addLocal(files);
+$("filePick").onchange = e => {
+  addLocal([...e.target.files].map(f => ({ uri: URL.createObjectURL(f), name: f.name })));
+  e.target.value = "";
+};
+function removeLocal(id, row) {
+  const f = local.find(x => x.id === id); if (!f) return;
+  haptic(); row.classList.add("leaving");
+  setTimeout(() => {
+    local = local.filter(x => x.id !== id);
+    if (NATIVE) { localStorage.localFiles = JSON.stringify(local); NATIVE.forget(f.uri); }
+    toast(t("removed")); render();
+  }, 340);
+}
+
+/* ---------- controls ---------- */
+function setTab(tab, force) {
+  if (tab === state.tab && !force) return;
+  state.tab = tab; $("tabs").dataset.tab = tab;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { haptic(); setTab(b.dataset.t); });
+document.querySelectorAll("#lang button").forEach(b => b.onclick = () => {
+  if (b.dataset.l === lang) return;
+  haptic(); lang = b.dataset.l; localStorage.lang = lang;
+  if (state.queue.length) { state.queue = state.queue[0].local ? localItems() : onlineItems(); lastKey = activeKey(); }
+  applyLang(true); render(); updatePlayer(); toast(t("langSet"));
+  if (NATIVE && state.index >= 0) sendQueue(state.queue, state.index, false);  // refresh notification text (keeps playback)
+});
+$("playPause").onclick = toggle;
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+function syncOptions() { NATIVE && NATIVE.setOptions(state.repeat, state.autoNext); }
+$("repeat").onclick = e => { haptic(); state.repeat = !state.repeat; e.currentTarget.classList.toggle("on", state.repeat); syncOptions(); toast(t(state.repeat ? "repeatOn" : "repeatOff")); };
+$("auto").onclick = e => { haptic(); state.autoNext = !state.autoNext; e.currentTarget.classList.toggle("on", state.autoNext); syncOptions(); toast(t(state.autoNext ? "autoOn" : "autoOff")); };
+$("search").oninput = render;
+$("reciter").onchange = () => {
+  localStorage.reciter = $("reciter").value; haptic(); toast(`${t("reciter")}: ${reciterName()}`);
+  if (state.queue.length && !state.queue[0].local && state.index >= 0) {
+    if (state.playing) { quietSwitch = true; lastKey = null; playFrom(onlineItems(), state.index); }
+    else { state.queue = onlineItems(); if (NATIVE) sendQueue(state.queue, state.index, false); else audio.src = state.queue[state.index].url; lastKey = activeKey(); updatePlayer(); }
+  }
+};
+$("seek").oninput = e => { dragging = true; e.target.style.setProperty("--p", e.target.value + "%"); $("cur").textContent = fmt(e.target.value / 100 * state.dur); };
+$("seek").onchange = e => {
+  dragging = false;
+  const sec = e.target.value / 100 * state.dur;
+  if (NATIVE) NATIVE.seek(Math.round(sec * 1000)); else if (audio.duration) audio.currentTime = sec;
+};
+
+// ripple on every button / card
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".fx, .sura"); if (!b) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+  const sp = document.createElement("span"); sp.className = "ripple";
+  sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+  b.appendChild(sp); setTimeout(() => sp.remove(), 700);
+});
+// compact header on scroll
+addEventListener("scroll", () => $("header").classList.toggle("compact", scrollY > 60), { passive: true });
+
+/* ---------- init ---------- */
 if (localStorage.reciter) $("reciter").value = localStorage.reciter;
 $("year").textContent = new Date().getFullYear();
-render();
+applyLang(false); render(); updatePlayer();
+if (NATIVE) { syncOptions(); NATIVE.ready(); }
 </script>
 </body>
 </html>
