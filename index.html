@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quran Suras Player</title>
+<style>
+  :root { --green:#0f6b4f; --green-dark:#0a4d39; --gold:#c9a227; --bg:#f6f4ee; --card:#fff; --text:#1d2b25; --muted:#6b7a72; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:150px; }
+  header { background:var(--green); color:#fff; padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  header h1 { margin:0 0 4px; font-size:1.4rem; }
+  header .ar { font-size:1.6rem; color:var(--gold); }
+  .controls { display:flex; gap:8px; max-width:720px; margin:12px auto 0; }
+  .controls input, .controls select { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:none; font-size:1rem; }
+  .controls select { flex:0 0 42%; }
+  main { max-width:720px; margin:16px auto; padding:0 12px; }
+  .sura { display:flex; align-items:center; gap:12px; background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.06); cursor:pointer; }
+  .sura.active { outline:2px solid var(--green); background:#eef7f2; }
+  .num { width:40px; height:40px; flex-shrink:0; border-radius:50%; background:#eef3ef; display:grid; place-items:center; font-weight:700; color:var(--green); }
+  .info { flex:1; min-width:0; }
+  .info .en { font-weight:600; }
+  .info .meta { font-size:.82rem; color:var(--muted); }
+  .arname { font-size:1.35rem; font-family:"Amiri","Scheherazade New","Traditional Arabic",serif; color:var(--green-dark); }
+  .play { width:46px; height:46px; flex-shrink:0; border-radius:50%; border:none; background:var(--green); color:#fff; font-size:1.1rem; cursor:pointer; display:grid; place-items:center; }
+  .play:hover { background:var(--green-dark); }
+  .player { position:fixed; left:0; right:0; bottom:0; background:var(--green-dark); color:#fff; padding:12px 16px 16px; box-shadow:0 -2px 10px rgba(0,0,0,.2); }
+  .player-inner { max-width:720px; margin:0 auto; }
+  .now { text-align:center; font-weight:600; margin-bottom:8px; min-height:1.2em; }
+  .bar { display:flex; align-items:center; gap:8px; font-size:.8rem; }
+  .bar input { flex:1; accent-color:var(--gold); }
+  .btns { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:8px; }
+  .btns button { background:none; border:none; color:#fff; font-size:1.4rem; cursor:pointer; }
+  .btns .main { width:58px; height:58px; border-radius:50%; background:var(--gold); color:var(--green-dark); font-size:1.5rem; }
+  .btns .toggle { font-size:.85rem; opacity:.55; }
+  .btns .toggle.on { opacity:1; color:var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <div class="ar">القرآن الكريم</div>
+  <h1>Quran Suras Player</h1>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search sura (name or number)…">
+    <select id="reciter" title="Reciter">
+      <option value="ar.alafasy">Mishary Alafasy</option>
+      <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
+      <option value="ar.husary">Mahmoud Al-Husary</option>
+      <option value="ar.minshawi">Al-Minshawi</option>
+      <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+      <option value="ar.saoodshuraym">Saud Al-Shuraim</option>
+      <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
+    </select>
+  </div>
+</header>
+
+<main id="list"></main>
+
+<div class="player">
+  <div class="player-inner">
+    <div class="now" id="now">Choose a sura to play</div>
+    <div class="bar">
+      <span id="cur">0:00</span>
+      <input id="seek" type="range" min="0" max="100" value="0" step="0.1">
+      <span id="dur">0:00</span>
+    </div>
+    <div class="btns">
+      <button class="toggle" id="repeat" title="Repeat sura">🔁</button>
+      <button id="prev" title="Previous sura">⏮</button>
+      <button class="main" id="playPause" title="Play / Pause">▶</button>
+      <button id="next" title="Next sura">⏭</button>
+      <button class="toggle on" id="auto" title="Auto-play next sura">⤵</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+// [Arabic name, English name, meaning, number of ayahs]
+const SURAS = [
+["الفاتحة","Al-Fatihah","The Opening",7],["البقرة","Al-Baqarah","The Cow",286],["آل عمران","Ali 'Imran","Family of Imran",200],
+["النساء","An-Nisa","The Women",176],["المائدة","Al-Ma'idah","The Table Spread",120],["الأنعام","Al-An'am","The Cattle",165],
+["الأعراف","Al-A'raf","The Heights",206],["الأنفال","Al-Anfal","The Spoils of War",75],["التوبة","At-Tawbah","The Repentance",129],
+["يونس","Yunus","Jonah",109],["هود","Hud","Hud",123],["يوسف","Yusuf","Joseph",111],["الرعد","Ar-Ra'd","The Thunder",43],
+["إبراهيم","Ibrahim","Abraham",52],["الحجر","Al-Hijr","The Rocky Tract",99],["النحل","An-Nahl","The Bee",128],
+["الإسراء","Al-Isra","The Night Journey",111],["الكهف","Al-Kahf","The Cave",110],["مريم","Maryam","Mary",98],
+["طه","Taha","Ta-Ha",135],["الأنبياء","Al-Anbiya","The Prophets",112],["الحج","Al-Hajj","The Pilgrimage",78],
+["المؤمنون","Al-Mu'minun","The Believers",118],["النور","An-Nur","The Light",64],["الفرقان","Al-Furqan","The Criterion",77],
+["الشعراء","Ash-Shu'ara","The Poets",227],["النمل","An-Naml","The Ant",93],["القصص","Al-Qasas","The Stories",88],
+["العنكبوت","Al-'Ankabut","The Spider",69],["الروم","Ar-Rum","The Romans",60],["لقمان","Luqman","Luqman",34],
+["السجدة","As-Sajdah","The Prostration",30],["الأحزاب","Al-Ahzab","The Combined Forces",73],["سبإ","Saba","Sheba",54],
+["فاطر","Fatir","Originator",45],["يس","Ya-Sin","Ya Sin",83],["الصافات","As-Saffat","Those Who Set the Ranks",182],
+["ص","Sad","The Letter Sad",88],["الزمر","Az-Zumar","The Troops",75],["غافر","Ghafir","The Forgiver",85],
+["فصلت","Fussilat","Explained in Detail",54],["الشورى","Ash-Shuraa","The Consultation",53],["الزخرف","Az-Zukhruf","The Ornaments of Gold",89],
+["الدخان","Ad-Dukhan","The Smoke",59],["الجاثية","Al-Jathiyah","The Crouching",37],["الأحقاف","Al-Ahqaf","The Wind-Curved Sandhills",35],
+["محمد","Muhammad","Muhammad",38],["الفتح","Al-Fath","The Victory",29],["الحجرات","Al-Hujurat","The Rooms",18],
+["ق","Qaf","The Letter Qaf",45],["الذاريات","Adh-Dhariyat","The Winnowing Winds",60],["الطور","At-Tur","The Mount",49],
+["النجم","An-Najm","The Star",62],["القمر","Al-Qamar","The Moon",55],["الرحمن","Ar-Rahman","The Most Merciful",78],
+["الواقعة","Al-Waqi'ah","The Inevitable",96],["الحديد","Al-Hadid","The Iron",29],["المجادلة","Al-Mujadila","The Pleading Woman",22],
+["الحشر","Al-Hashr","The Exile",24],["الممتحنة","Al-Mumtahanah","She That Is to Be Examined",13],["الصف","As-Saf","The Ranks",14],
+["الجمعة","Al-Jumu'ah","The Congregation, Friday",11],["المنافقون","Al-Munafiqun","The Hypocrites",11],["التغابن","At-Taghabun","The Mutual Disillusion",18],
+["الطلاق","At-Talaq","The Divorce",12],["التحريم","At-Tahrim","The Prohibition",12],["الملك","Al-Mulk","The Sovereignty",30],
+["القلم","Al-Qalam","The Pen",52],["الحاقة","Al-Haqqah","The Reality",52],["المعارج","Al-Ma'arij","The Ascending Stairways",44],
+["نوح","Nuh","Noah",28],["الجن","Al-Jinn","The Jinn",28],["المزمل","Al-Muzzammil","The Enshrouded One",20],
+["المدثر","Al-Muddaththir","The Cloaked One",56],["القيامة","Al-Qiyamah","The Resurrection",40],["الإنسان","Al-Insan","The Man",31],
+["المرسلات","Al-Mursalat","The Emissaries",50],["النبإ","An-Naba","The Tidings",40],["النازعات","An-Nazi'at","Those Who Drag Forth",46],
+["عبس","'Abasa","He Frowned",42],["التكوير","At-Takwir","The Overthrowing",29],["الإنفطار","Al-Infitar","The Cleaving",19],
+["المطففين","Al-Mutaffifin","The Defrauding",36],["الإنشقاق","Al-Inshiqaq","The Sundering",25],["البروج","Al-Buruj","The Mansions of the Stars",22],
+["الطارق","At-Tariq","The Nightcomer",17],["الأعلى","Al-A'la","The Most High",19],["الغاشية","Al-Ghashiyah","The Overwhelming",26],
+["الفجر","Al-Fajr","The Dawn",30],["البلد","Al-Balad","The City",20],["الشمس","Ash-Shams","The Sun",15],
+["الليل","Al-Layl","The Night",21],["الضحى","Ad-Duhaa","The Morning Hours",11],["الشرح","Ash-Sharh","The Relief",8],
+["التين","At-Tin","The Fig",8],["العلق","Al-'Alaq","The Clot",19],["القدر","Al-Qadr","The Power",5],
+["البينة","Al-Bayyinah","The Clear Proof",8],["الزلزلة","Az-Zalzalah","The Earthquake",8],["العاديات","Al-'Adiyat","The Courser",11],
+["القارعة","Al-Qari'ah","The Calamity",11],["التكاثر","At-Takathur","The Rivalry in World Increase",8],["العصر","Al-'Asr","The Declining Day",3],
+["الهمزة","Al-Humazah","The Traducer",9],["الفيل","Al-Fil","The Elephant",5],["قريش","Quraysh","Quraysh",4],
+["الماعون","Al-Ma'un","The Small Kindnesses",7],["الكوثر","Al-Kawthar","The Abundance",3],["الكافرون","Al-Kafirun","The Disbelievers",6],
+["النصر","An-Nasr","The Divine Support",3],["المسد","Al-Masad","The Palm Fiber",5],["الإخلاص","Al-Ikhlas","The Sincerity",4],
+["الفلق","Al-Falaq","The Daybreak",5],["الناس","An-Nas","Mankind",6]
+];
+
+const $ = id => document.getElementById(id);
+const audio = $("audio"), list = $("list"), playPause = $("playPause");
+let current = null;            // index 0..113
+let autoNext = true, repeat = false;
+
+const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}` : "0:00";
+const urlFor = i => `https://cdn.islamic.network/quran/audio-surah/128/${$("reciter").value}/${i+1}.mp3`;
+
+function render(filter = "") {
+  const f = filter.trim().toLowerCase();
+  list.innerHTML = "";
+  SURAS.forEach(([ar, en, meaning, ayahs], i) => {
+    if (f && !(`${i+1}`===f || en.toLowerCase().includes(f) || meaning.toLowerCase().includes(f) || ar.includes(filter.trim()))) return;
+    const row = document.createElement("div");
+    row.className = "sura" + (i === current ? " active" : "");
+    row.innerHTML = `
+      <div class="num">${i+1}</div>
+      <div class="info"><div class="en">${en}</div><div class="meta">${meaning} · ${ayahs} ayahs</div></div>
+      <div class="arname">${ar}</div>
+      <button class="play" aria-label="Play ${en}">${i === current && !audio.paused ? "⏸" : "▶"}</button>`;
+    row.onclick = () => (i === current ? toggle() : play(i));
+    list.appendChild(row);
+  });
+}
+
+function play(i) {
+  current = i;
+  audio.src = urlFor(i);
+  audio.play().catch(() => {});
+  $("now").textContent = `${i+1}. ${SURAS[i][1]} — ${SURAS[i][0]}`;
+  render($("search").value);
+}
+
+function toggle() {
+  if (current === null) return play(0);
+  audio.paused ? audio.play() : audio.pause();
+}
+
+playPause.onclick = toggle;
+$("prev").onclick = () => play(current === null || current === 0 ? 0 : current - 1);
+$("next").onclick = () => play(current === null ? 0 : (current + 1) % 114);
+$("repeat").onclick = e => { repeat = !repeat; e.currentTarget.classList.toggle("on", repeat); };
+$("auto").onclick = e => { autoNext = !autoNext; e.currentTarget.classList.toggle("on", autoNext); };
+$("search").oninput = e => render(e.target.value);
+$("reciter").onchange = () => { localStorage.reciter = $("reciter").value; if (current !== null) play(current); };
+
+audio.onplay = audio.onpause = () => { playPause.textContent = audio.paused ? "▶" : "⏸"; render($("search").value); };
+audio.ontimeupdate = () => {
+  $("cur").textContent = fmt(audio.currentTime);
+  $("dur").textContent = fmt(audio.duration);
+  if (audio.duration) $("seek").value = audio.currentTime / audio.duration * 100;
+};
+$("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+audio.onended = () => {
+  if (repeat) play(current);
+  else if (autoNext && current < 113) play(current + 1);
+};
+audio.onerror = () => { if (current !== null) $("now").textContent = "Could not load audio — check your internet connection."; };
+
+if (localStorage.reciter) $("reciter").value = localStorage.reciter;
+render();
+</script>
+</body>
+</html>
