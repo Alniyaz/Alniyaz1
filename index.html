@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quran Suras Player</title>
+<title>Quran Suras Player · Pixel Pluse</title>
+<meta name="author" content="Alniyaz · Pixel Pluse">
 <style>
   :root { --green:#0f6b4f; --green-dark:#0a4d39; --gold:#c9a227; --bg:#f6f4ee; --card:#fff; --text:#1d2b25; --muted:#6b7a72; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:150px; }
   header { background:var(--green); color:#fff; padding:20px 16px 16px; text-align:center; position:sticky; top:0; z-index:5; box-shadow:0 2px 8px rgba(0,0,0,.15); }
   header h1 { margin:0 0 4px; font-size:1.4rem; }
+  header .credit { font-size:.8rem; opacity:.85; letter-spacing:.3px; }
+  header .credit b { color:var(--gold); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin:20px 0 0; }
   header .ar { font-size:1.6rem; color:var(--gold); }
   .controls { display:flex; gap:8px; max-width:720px; margin:12px auto 0; }
   .controls input, .controls select { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:none; font-size:1rem; }
@@ -40,6 +44,7 @@
 <header>
   <div class="ar">القرآن الكريم</div>
   <h1>Quran Suras Player</h1>
+  <div class="credit">by <b>Pixel Pluse</b> · Created by Alniyaz</div>
   <div class="controls">
     <input id="search" type="search" placeholder="Search sura (name or number)…">
     <select id="reciter" title="Reciter">
@@ -54,7 +59,7 @@
   </div>
 </header>
 
-<main id="list"></main>
+<main><div id="list"></div><footer>© <span id="year"></span> Pixel Pluse · Created by Alniyaz</footer></main>
 
 <div class="player">
   <div class="player-inner">
@@ -179,6 +184,7 @@ audio.onended = () => {
 audio.onerror = () => { if (current !== null) $("now").textContent = "Could not load audio — check your internet connection."; };
 
 if (localStorage.reciter) $("reciter").value = localStorage.reciter;
+$("year").textContent = new Date().getFullYear();
 render();
 </script>
 </body>
