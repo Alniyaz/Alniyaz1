@@ -7,7 +7,8 @@ Listen to all 114 suras of the Quran, with the screen in **English or Tamil (த
 
 <img src="preview.png" width="300" alt="Qur'an Player screen"> <img src="icon-preview.png" width="420" alt="Qur'an Player app icon">
 
-**Download the Android app (v1.3):** [`apk/Quran-Player-v1.3.apk`](apk/Quran-Player-v1.3.apk), a release build signed by Pixel Pluse
+**Download the Android app (v1.3.1):** [`apk/Quran-Player-v1.3.1.apk`](apk/Quran-Player-v1.3.1.apk), a release build signed by Pixel Pluse.
+It installs as an update over any earlier version (no need to uninstall), and keeps your local files and playlists. New installs work normally.
 
 Features
 - All 114 suras, with Arabic, English and Tamil names and meanings, and 7 reciters
@@ -42,5 +43,13 @@ Put `keystore.properties` (storeFile, storePassword, keyAlias, keyPassword) in `
 # → app/build/outputs/bundle/release/app-release.aab   (upload this to Google Play)
 ```
 Every future update must be signed with the same key, so keep the key file and its password backed up.
+
+The first builds (v1.0 and v1.1) were signed with a test key. So that phones with those versions can update without uninstalling, release APKs are signed with key rotation: the old test key approves the new Pixel Pluse key. `sign-release.sh` builds and signs this way:
+```
+QP_KEYSTORE_PROPS=/path/keystore.properties QP_LINEAGE=/path/quran-player-key-lineage.bin \
+QP_OLD_KEY=/path/old-test-key.keystore ./sign-release.sh
+# → app/build/outputs/apk/release/app-release-rotated.apk
+```
+Keep the lineage file and the old test key with the release key; they are not in this repo.
 
 Online recitations are streamed from the free islamic.network Quran audio service.
