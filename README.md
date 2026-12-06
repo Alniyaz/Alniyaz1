@@ -7,14 +7,16 @@ Listen to all 114 suras of the Quran, with the screen in **English or Tamil (த
 
 <img src="preview.png" width="300" alt="Qur'an Player screen"> <img src="icon-preview.png" width="420" alt="Qur'an Player app icon">
 
-**Download the Android app (v1.2):** [`apk/Quran-Player-v1.2.apk`](apk/Quran-Player-v1.2.apk), a release build signed by Pixel Pluse
+**Download the Android app (v1.3):** [`apk/Quran-Player-v1.3.apk`](apk/Quran-Player-v1.3.apk), a release build signed by Pixel Pluse
 
 Features
 - All 114 suras, with Arabic, English and Tamil names and meanings, and 7 reciters
 - Keeps playing in the background, with the screen off, with controls in the notification and on the lock screen
-- **My Downloads**: add sura MP3s already on your phone and play them offline. Files named like `001.mp3`, `36 Yasin.mp3` or `Surah Al-Mulk.mp3` are matched to the right sura
+- **Playlists**: make your own by typing sura numbers (`1, 36, 55-56, 112-114`) or with quick picks (3 Quls, Juz ʿAmma…). Play all, shuffle, rename, reorder, add and remove suras. Downloaded copies are used automatically, so playlists work offline
+- **Downloads**: add sura files or a whole folder from your phone and play them offline. Files named like `001.mp3`, `36 Yasin.mp3` or `Surah Al-Mulk.mp3` are matched to the right sura, and the ⋮ menu lets you fix the sura number if a match is wrong
 - Repeat a sura, auto-play the next one, search by name or number
 - Liquid-glass design with animations on every button, and a special animation when the sura changes
+- Adapts to every screen: large system fonts, small phones, landscape and tablets (two columns)
 - Pauses for phone calls and when headphones are unplugged
 
 ### Install on Android

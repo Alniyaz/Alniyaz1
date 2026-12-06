@@ -8,7 +8,7 @@
 <meta name="author" content="Alniyaz · Pixel Pluse">
 <style>
 :root{
-  --gold:#f0cf6a; --gold2:#b8862a; --text:#f4f7f5; --muted:rgba(244,247,245,.62);
+  --gold:#f0cf6a; --gold2:#b8862a; --text:#ffffff; --muted:rgba(240,246,243,.8);
   --stroke:rgba(255,255,255,.22); --blur:saturate(180%) blur(22px);
   --safe-top:0px; --safe-bottom:0px;
   --spring:cubic-bezier(.2,.9,.25,1.2); --smooth:cubic-bezier(.4,0,.2,1);
@@ -34,18 +34,18 @@ svg{display:block}
 
 /* ---------- liquid glass ---------- */
 .glass{position:relative;overflow:hidden;
-  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03)),rgba(3,32,24,.38);
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--stroke);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.28)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 72%,rgba(255,255,255,.05) 100%)}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:10;padding:calc(var(--safe-top) + 10px) 12px 6px}
 .head{border-radius:28px;padding:14px 14px 12px;max-width:740px;margin:0 auto;
-  background:linear-gradient(135deg,rgba(40,130,100,.55),rgba(6,46,36,.55))}
-.brand{display:flex;align-items:center;gap:12px;overflow:hidden;max-height:100px;
+  background:linear-gradient(135deg,rgba(34,118,90,.72),rgba(5,40,31,.78))}
+.brand{display:flex;align-items:center;gap:12px;overflow:hidden;max-height:220px;
   transition:max-height .45s var(--smooth),opacity .35s,margin .45s var(--smooth);margin-bottom:12px}
 header.compact .brand{max-height:0;opacity:0;margin-bottom:0}
 .logo{width:48px;height:48px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;
@@ -55,7 +55,7 @@ header.compact .brand{max-height:0;opacity:0;margin-bottom:0}
   background:linear-gradient(90deg,var(--gold),#fff6d6,var(--gold));background-size:200% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-.brand h1{margin:0;font-size:1.1rem;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1{margin:0;font-size:1.1rem;letter-spacing:.2px;line-height:1.25;overflow-wrap:anywhere}
 .credit{font-size:.72rem;color:var(--muted);margin-top:1px;line-height:1.35}
 .credit b{color:var(--gold);font-weight:600}
 .lang{position:relative;display:flex;border-radius:14px;padding:3px;flex-shrink:0}
@@ -64,28 +64,35 @@ header.compact .brand{max-height:0;opacity:0;margin-bottom:0}
 .lang[data-lang="ta"] .pill{transform:translateX(100%)}
 .lang button{position:relative;width:38px;height:30px;font-size:.78rem;font-weight:700;border-radius:11px;transition:color .35s}
 .lang button.on{color:#062e24}
-.controls{display:flex;gap:8px}
-.field{flex:1;min-width:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;
+.controls{display:flex;flex-wrap:wrap;gap:8px;max-height:260px;transition:max-height .45s var(--smooth),opacity .3s}
+header.compact .controls{max-height:0;opacity:0;overflow:hidden;pointer-events:none}
+header.compact .tabs{margin-top:0}
+.tabs{transition:margin .45s var(--smooth)}
+.field{flex:1 1 10em;min-width:0;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;
   transition:box-shadow .3s,border-color .3s}
 .field:focus-within{border-color:rgba(240,207,106,.7);box-shadow:0 0 0 3px rgba(240,207,106,.18),inset 0 1px 0 rgba(255,255,255,.4)}
 .field input,.field select{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font-size:.95rem;height:100%;font-family:inherit}
 .field input::placeholder{color:var(--muted)}
 .field select{appearance:none;-webkit-appearance:none;cursor:pointer}
 .field select option{background:#0b3a2e;color:#fff}
-.field.sel{flex:0 0 44%}
+.field.sel{flex:1 1 9em;max-width:100%}
 .tabs{position:relative;display:flex;margin-top:10px;border-radius:16px;padding:4px}
-.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;
+.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:12px;
   background:linear-gradient(145deg,rgba(240,207,106,.95),rgba(184,134,42,.95));box-shadow:0 4px 14px rgba(240,207,106,.35);
   transition:transform .5s var(--spring)}
-.tabs[data-tab="local"] .pill{transform:translateX(100%)}
-.tabs button{position:relative;flex:1;height:36px;border-radius:12px;font-weight:600;font-size:.88rem;transition:color .35s;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.tabs[data-tab="pl"] .pill{transform:translateX(100%)}
+.tabs[data-tab="local"] .pill{transform:translateX(200%)}
+.tabs button{position:relative;flex:1;min-width:0;min-height:38px;border-radius:12px;font-weight:650;font-size:.84rem;line-height:1.15;
+  transition:color .35s;padding:4px 4px;overflow-wrap:anywhere}
+.tabs button .cnt{opacity:.75;font-weight:700}
 .tabs button.on{color:#062e24}
 
 /* ---------- list ---------- */
 main{max-width:740px;margin:8px auto 0;padding:0 12px}
-.sura{display:flex;align-items:center;gap:12px;border-radius:22px;padding:11px 12px;margin-bottom:10px;cursor:pointer;
-  animation:rise .6s var(--spring) both;transition:transform .3s var(--spring),border-color .4s,box-shadow .4s}
+#list{container-type:inline-size}
+.sura{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"num info ar acts";align-items:center;
+  column-gap:12px;row-gap:2px;border-radius:22px;padding:11px 12px;margin-bottom:10px;cursor:pointer;
+  animation:rise .6s var(--spring) backwards;transition:transform .3s var(--spring),border-color .4s,box-shadow .4s}
 .sura:active{transform:scale(.975)}
 @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .sura.leaving{animation:leave .35s var(--smooth) forwards}
@@ -94,7 +101,7 @@ main{max-width:740px;margin:8px auto 0;padding:0 12px}
   box-shadow:0 0 0 1px rgba(240,207,106,.3),0 0 30px rgba(240,207,106,.22),inset 0 1px 0 rgba(255,255,255,.4),0 12px 32px rgba(0,0,0,.28)}
 .sura.just{animation:pop .7s var(--spring)}
 @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
-.num{width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-weight:700;
+.num{grid-area:num;width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-weight:700;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:var(--gold)}
 .eq{display:none;gap:3px;align-items:flex-end;height:18px}
 .eq i{width:3px;border-radius:2px;background:var(--gold);animation:eq .9s ease-in-out infinite}
@@ -102,21 +109,36 @@ main{max-width:740px;margin:8px auto 0;padding:0 12px}
 @keyframes eq{0%,100%{height:4px}50%{height:18px}}
 .sura.playing .num span{display:none}
 .sura.playing .eq{display:flex}
-.info{flex:1;min-width:0}
-.info .en{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.info .meta{font-size:.8rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arname{font-size:1.4rem;color:#fff3cf;flex-shrink:0}
+.info{grid-area:info;flex:1;min-width:0}
+.info .en{font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .meta{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arname{grid-area:ar;font-size:1.4rem;line-height:1.35;color:#fff3cf;flex-shrink:0;text-align:end}
+.acts{grid-area:acts;display:flex;align-items:center;gap:8px}
+@container (max-width: 25em){
+  .sura{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num info acts" "num ar acts"}
+  .sura .arname{justify-self:start;font-size:1.2rem;line-height:1.4}
+  .sura.edit{grid-template-areas:"num info acts" "num ar acts"}
+}
+@container (max-width: 15em){
+  .sura{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info acts" "ar acts";padding-left:14px}
+  .sura .num{display:none}
+}
 .play{width:46px;height:46px;flex-shrink:0;border-radius:50%;position:relative;overflow:hidden;color:#062e24;
   background:radial-gradient(circle at 30% 25%,#fff3c4 0%,var(--gold) 35%,var(--gold2) 100%);
   box-shadow:0 6px 16px rgba(240,207,106,.35),inset 0 1px 0 rgba(255,255,255,.7)}
 .ico{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s var(--spring),opacity .3s}
 .ico.pa{opacity:0;transform:scale(.3) rotate(90deg)}
-.main.playing .ico.pl,.sura.playing .play .ico.pl{opacity:0;transform:scale(.3) rotate(-90deg)}
-.main.playing .ico.pa,.sura.playing .play .ico.pa{opacity:1;transform:none}
-.del{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative;overflow:hidden;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:var(--muted)}
-.add{width:100%;border-radius:20px;padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;
-  font-weight:650;color:var(--gold);animation:rise .6s var(--spring) both}
+.main.playing .ico.pl,.sura.playing .play .ico.pl,.plcard.playing .play .ico.pl{opacity:0;transform:scale(.3) rotate(-90deg)}
+.main.playing .ico.pa,.sura.playing .play .ico.pa,.plcard.playing .play .ico.pa{opacity:1;transform:none}
+.mini{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.88)}
+.mini.danger{color:#ffb8ac}
+.sura.edit .arname{display:none}
+.noanim>.sura,.noanim>.plcard,.noanim>.add-row,.noanim>.pl-head,.noanim>.empty{animation:none}
+.tag{display:inline-block;font-size:.64rem;font-weight:800;padding:1px 7px;border-radius:8px;background:rgba(240,207,106,.2);color:var(--gold);margin-inline-start:6px;vertical-align:2px;letter-spacing:.3px}
+.add-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;animation:rise .6s var(--spring) backwards}
+.add{flex:1 1 9em;border-radius:20px;padding:13px 12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;color:var(--gold);text-align:center}
 .empty{text-align:center;color:var(--muted);padding:40px 20px;line-height:1.6;animation:rise .6s var(--spring) both}
 .empty .big{font-size:2.6rem;margin-bottom:8px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -134,7 +156,7 @@ footer b{color:var(--gold);font-weight:600}
 /* ---------- player ---------- */
 .player{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-bottom));z-index:20;border-radius:30px;
   padding:14px 18px 12px;max-width:740px;margin:0 auto;
-  background:linear-gradient(135deg,rgba(40,130,100,.6),rgba(6,46,36,.62));animation:dock .8s var(--spring) both .2s}
+  background:linear-gradient(135deg,rgba(34,118,90,.82),rgba(5,40,31,.86));animation:dock .8s var(--spring) both .2s}
 @keyframes dock{from{transform:translateY(140%)}to{transform:none}}
 .player.flip{animation:flip .75s var(--spring)}
 @keyframes flip{0%{transform:perspective(700px) rotateX(0)}40%{transform:perspective(700px) rotateX(18deg) scale(.97)}100%{transform:perspective(700px) rotateX(0)}}
@@ -144,9 +166,9 @@ footer b{color:var(--gold);font-weight:600}
 @keyframes titleIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
 @keyframes titleInBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
 .now-text{flex:1;min-width:0}
-#nowTitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#nowSub{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#nowAr{font-size:1.35rem;color:var(--gold)}
+#nowTitle{font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nowSub{font-size:.76rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nowAr{font-size:1.35rem;line-height:1.4;color:var(--gold);flex-shrink:0}
 .bar{display:flex;align-items:center;gap:10px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 #seek{--p:0%;flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;outline:none;cursor:pointer;
   background:linear-gradient(90deg,var(--gold) 0%,#fff1bf var(--p),rgba(255,255,255,.18) var(--p))}
@@ -197,6 +219,100 @@ body.is-playing .main::after{animation:pulse 2s ease-out infinite}
 @keyframes star{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:.35;transform:scale(1.9) rotate(60deg)}100%{opacity:0;transform:scale(2.6) rotate(140deg)}}
 @keyframes dot{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-150px) scale(.4)}}
 
+
+/* ---------- playlists ---------- */
+.plcard{display:flex;align-items:center;gap:12px;border-radius:22px;padding:12px;margin-bottom:10px;cursor:pointer;
+  animation:rise .6s var(--spring) backwards;transition:transform .3s var(--spring),border-color .4s,box-shadow .4s}
+.plcard:active{transform:scale(.975)}
+.plcard.active{border-color:rgba(240,207,106,.75);box-shadow:0 0 0 1px rgba(240,207,106,.3),0 0 30px rgba(240,207,106,.22),0 12px 32px rgba(0,0,0,.28)}
+.plcard .info .meta{-webkit-line-clamp:2}
+.plicon{width:54px;height:54px;border-radius:17px;flex-shrink:0;display:grid;place-items:center;color:#062e24;
+  background:linear-gradient(145deg,var(--gold),#7fd8b5);box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.plicon .eq i{background:#062e24}
+.plcard.playing .plicon .n{display:none}
+.plcard.playing .plicon .eq{display:flex}
+.pl-head{border-radius:24px;padding:14px;margin-bottom:12px;animation:rise .5s var(--spring) backwards}
+.pl-top{display:flex;align-items:center;gap:12px}
+.pl-title{flex:1;min-width:0}
+.pl-title .name{font-size:1.25rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.pl-title .meta{font-size:.8rem;color:var(--muted)}
+.pl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.editor .line{display:flex;flex-wrap:wrap;gap:8px}
+.editor .line .field{flex:1 1 12em}
+.btn{min-height:42px;border-radius:21px;padding:6px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:700;font-size:.9rem;line-height:1.2;position:relative;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.btn.gold{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#062e24;border-color:transparent;box-shadow:0 6px 16px rgba(240,207,106,.3)}
+.btn.danger{color:#ffb8ac;border-color:rgba(255,140,120,.4)}
+.btn.grow{flex:1 1 8em}
+.sh-label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:14px 4px 6px}
+.preview{font-size:.82rem;color:var(--muted);margin:10px 4px 0;min-height:1.2em;line-height:1.5}
+.preview.bad{color:#ffb8ac}
+
+/* ---------- bottom sheet ---------- */
+#sheet{position:fixed;inset:0;z-index:45;visibility:hidden;transition:visibility 0s .5s}
+#sheet.open{visibility:visible;transition:none}
+#sheet .sheet-bg{position:absolute;inset:0;background:rgba(2,12,9,.6);opacity:0;transition:opacity .35s}
+#sheet.open .sheet-bg{opacity:1}
+#sheet .sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:85vh;overflow:auto;
+  border-radius:28px 28px 0 0;padding:14px 18px calc(20px + var(--safe-bottom));transform:translateY(105%);transition:transform .5s var(--spring);
+  background:linear-gradient(160deg,rgba(26,104,79,.97),rgba(4,36,28,.98))}
+#sheet.open .sheet-panel{transform:none}
+#sheet .sheet-panel::after{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:rgba(255,255,255,.35)}
+.sh-title{font-size:1.15rem;font-weight:800;margin:12px 2px 2px;line-height:1.3;overflow-wrap:anywhere}
+.sh-sub{font-size:.8rem;color:var(--muted);margin:2px 2px 6px;overflow-wrap:anywhere}
+.sh-list{display:grid;gap:8px;margin-top:12px}
+.sh-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;text-align:start;font-weight:650;line-height:1.3;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden}
+.sh-item svg{flex-shrink:0;color:var(--gold)}
+.sh-item .cnt{margin-inline-start:auto;font-size:.78rem;color:var(--muted);font-weight:500;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:14px;font-size:.8rem;font-weight:650;line-height:1.25;position:relative;overflow:hidden;
+  background:rgba(240,207,106,.14);border:1px solid rgba(240,207,106,.4);color:var(--gold)}
+.chip.pop{animation:pop .5s var(--spring)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn-row .btn{flex:1 1 7em;min-height:48px;border-radius:24px}
+.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* ---------- every screen: tablets, landscape, small phones, big fonts ---------- */
+@media (min-width: 900px){
+  main{max-width:1100px}
+  #list{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+  #list>.add-row,#list>.pl-head,#list>.empty{grid-column:1/-1}
+}
+@media (max-height: 520px) and (orientation: landscape){
+  .player{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"now btns" "bar bar";column-gap:18px;
+    padding:8px 16px 8px;border-radius:24px}
+  .now{grid-area:now;margin:0}
+  .bar{grid-area:bar;margin-top:4px}
+  .btns{grid-area:btns;margin:0;gap:8px}
+  #nowSub{display:none}
+  .main{width:52px;height:52px}
+  .ctl{width:40px;height:40px}
+  body{padding-bottom:calc(130px + var(--safe-bottom))}
+  header{position:relative}
+  .brand{display:none}
+}
+@media (max-width: 360px){
+  .head{padding:12px 10px 10px}
+  main{padding:0 8px}
+  .sura{padding:10px;column-gap:10px}
+  .num{width:36px;height:36px;border-radius:12px}
+  .play{width:42px;height:42px}
+  .ctl{width:40px;height:40px}
+  .main{width:58px;height:58px}
+  .lang button{width:34px}
+}
+/* phones without background blur: use solid panels so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .glass{background:rgba(9,58,44,.94)}
+  .player,.head{background:rgba(7,50,38,.97)}
+}
+@media (prefers-contrast: more){
+  .glass{background:rgba(4,34,26,.96)}
+  .glass::before{display:none}
+  :root{--muted:rgba(255,255,255,.92)}
+}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);z-index:50;border-radius:18px;padding:11px 18px;font-size:.88rem;font-weight:600;
   transform:translate(-50%,-180%);transition:transform .5s var(--spring);max-width:86vw;text-align:center;
@@ -245,8 +361,9 @@ body.is-playing .main::after{animation:pulse 2s ease-out infinite}
     </div>
     <div class="tabs glass" id="tabs" data-tab="online">
       <div class="pill"></div>
-      <button class="on" data-t="online" data-i18n="allSuras">All Suras</button>
-      <button data-t="local"><span data-i18n="myDownloads">My Downloads</span><span id="localCount"></span></button>
+      <button class="on" data-t="online"><span data-i18n="tabSuras">All Suras</span></button>
+      <button data-t="pl"><span data-i18n="tabPlaylists">Playlists</span><span class="cnt" id="plCount"></span></button>
+      <button data-t="local"><span data-i18n="tabDownloads">Downloads</span><span class="cnt" id="localCount"></span></button>
     </div>
   </div>
 </header>
@@ -285,7 +402,9 @@ body.is-playing .main::after{animation:pulse 2s ease-out infinite}
 </div>
 
 <div id="toast" class="glass"></div>
-<input id="filePick" type="file" accept="audio/*" multiple hidden>
+<div id="sheet"><div class="sheet-bg"></div><div class="sheet-panel glass"></div></div>
+<input id="filePick" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac,.amr" multiple hidden>
+<input id="folderPick" type="file" webkitdirectory multiple hidden>
 <audio id="audio" preload="none"></audio>
 
 <script>
@@ -339,25 +458,55 @@ const TA_MEANINGS = ["தோற்றுவாய்","பசு மாடு","
 const I18N = {
   en: {
     appTitle:"Qur'an Player", credit:"by <b>Pixel Pluse</b> · Created by Alniyaz",
-    search:"Search sura…", allSuras:"All Suras", myDownloads:"My Downloads", ayahs:"ayahs",
+    search:"Search…", tabSuras:"All Suras", tabPlaylists:"Playlists", tabDownloads:"Downloads",
+    myDownloads:"My Downloads", ayahs:"ayahs",
     choose:"Choose a sura to play", tapAny:"Tap ▶ on any sura", loading:"Loading…", nowPlaying:"Now playing",
-    addFiles:"Add audio files from phone", emptyLocal:"Your downloaded suras will appear here.<br>Tap <b>Add audio files</b> and pick your MP3s.",
-    noMatch:"No sura matches", localFile:"Local file", nothing:"Nothing to play here yet",
+    addFiles:"Add files", addFolder:"Add folder",
+    emptyLocal:"Your downloaded suras will appear here.<br>Tap <b>Add files</b> to pick MP3s, or <b>Add folder</b> to add a whole folder at once.",
+    noMatch:"Nothing matches", localFile:"Local file · tap ⋮ to set the sura number", nothing:"Nothing to play here yet",
     loadError:"Could not load audio — check your connection", added:n => `Added ${n} file${n > 1 ? "s" : ""} to My Downloads`,
     already:"Those files are already added", removed:"Removed from My Downloads",
-    repeatOn:"Repeat sura: On", repeatOff:"Repeat sura: Off", autoOn:"Auto-play next sura: On", autoOff:"Auto-play next sura: Off",
-    reciter:"Reciter", langSet:"Language: English", repeat:"Repeat sura", prev:"Previous", next:"Next", playPause:"Play / Pause", auto:"Auto-play next", remove:"Remove"
+    skipped:n => `${n} non-audio file${n > 1 ? "s" : ""} skipped`, scanning:"Reading folder…", noAudio:"No audio files found there",
+    repeatOn:"Repeat sura: On", repeatOff:"Repeat sura: Off", autoOn:"Auto-play next: On", autoOff:"Auto-play next: Off",
+    reciter:"Reciter", langSet:"Language: English", repeat:"Repeat sura", prev:"Previous", next:"Next", playPause:"Play / Pause", auto:"Auto-play next",
+    remove:"Remove", more:"More options", back:"Back", up:"Move up", down:"Move down",
+    newPlaylist:"New playlist", playlistName:"Playlist name", myPlaylist:"My playlist", suraNumbers:"Sura numbers",
+    numbersHint:"e.g. 1, 36, 55-56, 112-114", quickAdd:"Quick add", create:"Create playlist",
+    suras:n => `${n} sura${n === 1 ? "" : "s"}`, badNums:l => `Not valid (use 1–114): ${l}`, needNums:"Type at least one sura number",
+    created:n => `Playlist “${n}” created`, emptyPlaylists:"No playlists yet.<br>Tap <b>New playlist</b> and type sura numbers like <b>1, 36, 67</b>.",
+    playAll:"Play all", shuffle:"Shuffle", edit:"Edit", done:"Done", addSuras:"Add sura numbers", add:"Add",
+    deletePl:"Delete playlist", confirmDelete:n => `Delete “${n}”?`, deleted:"Playlist deleted", cancel:"Cancel", del:"Delete",
+    addedTo:n => `Added to “${n}”`, addedN:n => `Added ${n} sura${n === 1 ? "" : "s"}`, addToPl:"Add to playlist", newWithThis:"New playlist with this",
+    removeFromPl:"Remove from playlist", saved:"Saved", emptyPl:"This playlist is empty. Tap <b>Edit</b> to add suras.",
+    offline:"Offline", setNumber:"Set sura number", setNumberHint:"Which sura is this file? (1–114)", save:"Save", invalidNum:"Type a number from 1 to 114",
+    tplQuls:"3 Quls · 112–114", tplLast10:"Last 10 · 105–114", tplJuzAmma:"Juz ʿAmma · 78–114", tplKahf:"Al-Kahf · 18",
+    tplMulk:"As-Sajdah · Al-Mulk", tplRahman:"Ya-Sin · Ar-Rahman · Al-Waqi'ah", localFiles:n => `+ ${n} file${n > 1 ? "s" : ""} from My Downloads`
   },
   ta: {
     appTitle:"குர்ஆன் பிளேயர்", credit:"<b>Pixel Pluse</b> வழங்கும் · உருவாக்கியவர் Alniyaz",
-    search:"சூராவைத் தேடுக…", allSuras:"அனைத்து சூராக்கள்", myDownloads:"என் பதிவிறக்கங்கள்", ayahs:"வசனங்கள்",
+    search:"தேடுக…", tabSuras:"சூராக்கள்", tabPlaylists:"பிளேலிஸ்ட்", tabDownloads:"பதிவிறக்கம்",
+    myDownloads:"என் பதிவிறக்கங்கள்", ayahs:"வசனங்கள்",
     choose:"இயக்க ஒரு சூராவைத் தேர்ந்தெடுக்கவும்", tapAny:"ஏதேனும் சூராவில் ▶ ஐத் தட்டவும்", loading:"ஏற்றுகிறது…", nowPlaying:"இப்போது ஒலிக்கிறது",
-    addFiles:"ஆடியோ கோப்புகளைச் சேர்க்கவும்", emptyLocal:"நீங்கள் பதிவிறக்கிய சூராக்கள் இங்கே தோன்றும்.<br><b>ஆடியோ கோப்புகளைச் சேர்</b> என்பதைத் தட்டி உங்கள் MP3 கோப்புகளைத் தேர்ந்தெடுக்கவும்.",
-    noMatch:"பொருந்தும் சூரா இல்லை", localFile:"சாதனக் கோப்பு", nothing:"இங்கே இயக்க எதுவும் இல்லை",
+    addFiles:"கோப்புகள் சேர்", addFolder:"கோப்புறை சேர்",
+    emptyLocal:"நீங்கள் பதிவிறக்கிய சூராக்கள் இங்கே தோன்றும்.<br>MP3 கோப்புகளுக்கு <b>கோப்புகள் சேர்</b>, முழு கோப்புறைக்கு <b>கோப்புறை சேர்</b> என்பதைத் தட்டவும்.",
+    noMatch:"எதுவும் பொருந்தவில்லை", localFile:"சாதனக் கோப்பு · சூரா எண்ணை அமைக்க ⋮ தட்டவும்", nothing:"இங்கே இயக்க எதுவும் இல்லை",
     loadError:"ஆடியோவை ஏற்ற முடியவில்லை — இணைய இணைப்பைச் சரிபார்க்கவும்", added:n => `என் பதிவிறக்கங்களில் ${n} கோப்பு${n > 1 ? "கள்" : ""} சேர்க்கப்பட்டது`,
     already:"இந்தக் கோப்புகள் ஏற்கனவே சேர்க்கப்பட்டுள்ளன", removed:"என் பதிவிறக்கங்களிலிருந்து நீக்கப்பட்டது",
-    repeatOn:"சூராவை மீண்டும் இயக்கு: ஆன்", repeatOff:"சூராவை மீண்டும் இயக்கு: ஆஃப்", autoOn:"அடுத்த சூரா தானாக: ஆன்", autoOff:"அடுத்த சூரா தானாக: ஆஃப்",
-    reciter:"ஓதுபவர்", langSet:"மொழி: தமிழ்", repeat:"மீண்டும் இயக்கு", prev:"முந்தையது", next:"அடுத்தது", playPause:"இயக்கு / இடைநிறுத்து", auto:"அடுத்தது தானாக", remove:"நீக்கு"
+    skipped:n => `ஆடியோ அல்லாத ${n} கோப்பு${n > 1 ? "கள்" : ""} தவிர்க்கப்பட்டது`, scanning:"கோப்புறையைப் படிக்கிறது…", noAudio:"அங்கே ஆடியோ கோப்புகள் இல்லை",
+    repeatOn:"சூராவை மீண்டும் இயக்கு: ஆன்", repeatOff:"சூராவை மீண்டும் இயக்கு: ஆஃப்", autoOn:"அடுத்தது தானாக: ஆன்", autoOff:"அடுத்தது தானாக: ஆஃப்",
+    reciter:"ஓதுபவர்", langSet:"மொழி: தமிழ்", repeat:"மீண்டும் இயக்கு", prev:"முந்தையது", next:"அடுத்தது", playPause:"இயக்கு / இடைநிறுத்து", auto:"அடுத்தது தானாக",
+    remove:"நீக்கு", more:"மேலும்", back:"பின்செல்", up:"மேலே நகர்த்து", down:"கீழே நகர்த்து",
+    newPlaylist:"புதிய பிளேலிஸ்ட்", playlistName:"பிளேலிஸ்ட் பெயர்", myPlaylist:"என் பிளேலிஸ்ட்", suraNumbers:"சூரா எண்கள்",
+    numbersHint:"உதா: 1, 36, 55-56, 112-114", quickAdd:"விரைவாகச் சேர்", create:"பிளேலிஸ்ட் உருவாக்கு",
+    suras:n => `${n} சூரா${n === 1 ? "" : "க்கள்"}`, badNums:l => `தவறான எண்கள் (1–114 மட்டும்): ${l}`, needNums:"குறைந்தது ஒரு சூரா எண்ணை உள்ளிடவும்",
+    created:n => `“${n}” பிளேலிஸ்ட் உருவாக்கப்பட்டது`, emptyPlaylists:"இன்னும் பிளேலிஸ்ட் இல்லை.<br><b>புதிய பிளேலிஸ்ட்</b> தட்டி <b>1, 36, 67</b> போன்ற சூரா எண்களை உள்ளிடவும்.",
+    playAll:"அனைத்தையும் இயக்கு", shuffle:"கலந்து இயக்கு", edit:"திருத்து", done:"முடிந்தது", addSuras:"சூரா எண்களைச் சேர்", add:"சேர்",
+    deletePl:"பிளேலிஸ்ட்டை நீக்கு", confirmDelete:n => `“${n}” ஐ நீக்கவா?`, deleted:"பிளேலிஸ்ட் நீக்கப்பட்டது", cancel:"ரத்து", del:"நீக்கு",
+    addedTo:n => `“${n}” இல் சேர்க்கப்பட்டது`, addedN:n => `${n} சூரா${n === 1 ? "" : "க்கள்"} சேர்க்கப்பட்டது`, addToPl:"பிளேலிஸ்ட்டில் சேர்", newWithThis:"இதனுடன் புதிய பிளேலிஸ்ட்",
+    removeFromPl:"பிளேலிஸ்ட்டிலிருந்து நீக்கு", saved:"சேமிக்கப்பட்டது", emptyPl:"இந்த பிளேலிஸ்ட் காலியாக உள்ளது. சூராக்களைச் சேர்க்க <b>திருத்து</b> தட்டவும்.",
+    offline:"ஆஃப்லைன்", setNumber:"சூரா எண்ணை அமை", setNumberHint:"இந்தக் கோப்பு எந்த சூரா? (1–114)", save:"சேமி", invalidNum:"1 முதல் 114 வரை ஒரு எண்ணை உள்ளிடவும்",
+    tplQuls:"3 குல் · 112–114", tplLast10:"கடைசி 10 · 105–114", tplJuzAmma:"ஜுஸ்உ அம்ம · 78–114", tplKahf:"அல்கஹ்ஃப் · 18",
+    tplMulk:"அஸ்ஸஜ்தா · அல்முல்க்", tplRahman:"யாஸீன் · அர்ரஹ்மான் · அல்வாகிஆ", localFiles:n => `+ என் பதிவிறக்கங்களிலிருந்து ${n} கோப்பு${n > 1 ? "கள்" : ""}`
   }
 };
 let lang = localStorage.lang === "ta" ? "ta" : "en";
@@ -366,14 +515,29 @@ const t = (k, ...a) => { const v = I18N[lang][k] ?? I18N.en[k]; return typeof v 
 const $ = id => document.getElementById(id);
 const NATIVE = window.AndroidPlayer || null;   // present inside the Android app
 const audio = $("audio");
-const ICONS = `<span class="ico pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-               <span class="ico pa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></span>`;
+const svg = (d, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
+const P = {
+  plus:"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z", close:"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+  more:"M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  up:"M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z", down:"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z",
+  back:"M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z", play:"M8 5v14l11-7z",
+  shuffle:"M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z",
+  edit:"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+  trash:"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z", check:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",
+  folder:"M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z",
+  list:"M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z",
+  queue:"M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18A3 3 0 1 0 19 17V8h3V6h-5z"
+};
+const ICONS = `<span class="ico pl">${svg(P.play, 22)}</span><span class="ico pa">${svg("M6 19h4V5H6v14zm8-14v14h4V5h-4z", 22)}</span>`;
 $("playPause").innerHTML = ICONS.replace(/width="22" height="22"/g, 'width="30" height="30"');
 $("splash").querySelector(".dots").innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join("");
 
-const state = { tab:"online", queue:[], index:-1, playing:false, loading:false, pos:0, dur:0, repeat:false, autoNext:true, error:false };
-let local = [];                       // [{id, uri, name}]
-try { if (NATIVE) local = JSON.parse(localStorage.localFiles || "[]"); } catch (e) {}
+const load = (k, d) => { try { return JSON.parse(localStorage[k] || "null") ?? d; } catch (e) { return d; } };
+const state = { tab:"online", openPl:null, editPl:false, queue:[], desc:null, index:-1, playing:false, loading:false, pos:0, dur:0, repeat:false, autoNext:true, error:false };
+let local = NATIVE ? load("localFiles", []) : [];        // [{id, uri, name, n?}]  (browser files cannot be kept)
+let playlists = load("playlists", []);                    // [{id, name, items:[sura number | "l:<fileId>"]}]
+const saveLocal = () => { if (NATIVE) localStorage.localFiles = JSON.stringify(local); };
+const savePlaylists = () => { localStorage.playlists = JSON.stringify(playlists); };
 const rowEls = new Map();
 let dragging = false, lastKey = null, lastIndex = -1, toastTimer = null, splashTimer = null, quietSwitch = false;
 
@@ -387,32 +551,85 @@ const activeKey = () => state.queue[state.index]?.key;
 const suraName = i => lang === "ta" ? TA_NAMES[i] : SURAS[i][1];        // i = 0..113
 const suraMeaning = i => lang === "ta" ? TA_MEANINGS[i] : SURAS[i][2];
 const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|amr|3gp|mp4|m4b|mka|weba|webm)$/i;
+const stripExt = n => n.replace(/\.[a-z0-9]{1,5}$/i, "");
 
 /* ---------- items ---------- */
-function onlineItems() {
-  return SURAS.map(([ar, en, meaning, ayahs], i) =>
-    ({ key:"o"+(i+1), num:i+1, title:suraName(i), en, ta:TA_NAMES[i], meaning:suraMeaning(i), ayahs, ar, url:urlFor(i+1) }));
+function suraItem(i, key) {
+  const [ar, en, , ayahs] = SURAS[i];
+  return { key: key || "o" + (i + 1), num: i + 1, title: suraName(i), en, ta: TA_NAMES[i], meaning: suraMeaning(i), ayahs, ar, url: urlFor(i + 1) };
 }
+const onlineItems = () => SURAS.map((_, i) => suraItem(i));
+
+// File name → sura number. Tries, in order: a zero-padded number (001–114), the sura's name, any number 1–114.
 const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
-const CORES = SURAS.map(s => norm(s[1].replace(/^(al|an|ar|as|at|ash|ad|adh|az)-/i, "")));
-function matchSura(name) {          // "001.mp3", "36 Yasin.mp3", "Surah Al-Mulk.mp3" -> sura number
-  const base = name.replace(/\.[a-z0-9]+$/i, "");
-  const m = base.match(/\d{1,3}/);
-  if (m && +m[0] >= 1 && +m[0] <= 114) return +m[0];
-  const b = norm(base); let best = null, len = 0;
+const fold = s => s.toLowerCase().split(/[^a-z]+/).map(w => w.replace(/ee/g, "i").replace(/oo/g, "u").replace(/aa/g, "a").replace(/h$/, "")).join("");
+const CORE_SRC = SURAS.map(s => s[1].replace(/^(al|an|ar|as|at|ash|ad|adh|az)-/i, ""));
+const CORES = CORE_SRC.map(norm), FOLDED = CORE_SRC.map(fold);
+function matchSura(name) {
+  const base = stripExt(name);
+  const pad = base.match(/(?:^|\D)(0\d{2}|1[01]\d)(?!\d)/);
+  if (pad && +pad[1] >= 1 && +pad[1] <= 114) return +pad[1];
+  const b = norm(base), bf = fold(base);
+  let best = null, len = 0;
   CORES.forEach((c, i) => { if (c.length >= 3 && b.includes(c) && c.length > len) { best = i + 1; len = c.length; } });
-  return best;
+  if (!best) FOLDED.forEach((c, i) => { if (c.length >= 4 && bf.includes(c) && c.length > len) { best = i + 1; len = c.length; } });
+  if (best) return best;
+  for (const m of base.match(/\d+/g) || []) if (m.length <= 3 && +m >= 1 && +m <= 114) return +m;
+  return null;
 }
-function localItems() {
-  return local.map(f => {
-    const n = matchSura(f.name);
-    return { key:"l"+f.id, id:f.id, local:true, num:n, url:f.uri, file:f.name,
-             title: n ? suraName(n-1) : f.name.replace(/\.[a-z0-9]+$/i, ""), ar: n ? SURAS[n-1][0] : "",
-             en: n ? SURAS[n-1][1] : "", ta: n ? TA_NAMES[n-1] : "" };
-  }).sort((a, b) => (a.num ?? 999) - (b.num ?? 999) || a.title.localeCompare(b.title));
+const fileNum = f => f.n || matchSura(f.name);
+function localItem(f, key) {
+  const n = fileNum(f);
+  const base = n ? suraItem(n - 1) : { num: null, title: stripExt(f.name), ar: "", en: "", ta: "" };
+  return { ...base, key: key || "l" + f.id, id: f.id, local: true, url: f.uri, file: f.name };
 }
-const metaOf = it => it.local ? (it.num ? it.file : t("localFile")) : `${it.meaning} · ${it.ayahs} ${t("ayahs")}`;
-const currentItems = () => state.tab === "online" ? onlineItems() : localItems();
+const localItems = () => local.map(f => localItem(f)).sort((a, b) => (a.num ?? 999) - (b.num ?? 999) || a.title.localeCompare(b.title));
+const localForSura = n => local.find(f => fileNum(f) === n);
+
+function resolveRef(ref, ri, p) {
+  const key = `p${p.id}:${ri}`;
+  let it;
+  if (typeof ref === "number") {
+    if (ref < 1 || ref > 114) return null;
+    const f = localForSura(ref);                    // play the downloaded copy when there is one
+    it = f ? { ...localItem(f, key), offline: true } : suraItem(ref - 1, key);
+  } else {
+    const f = local.find(x => "l:" + x.id === ref); if (!f) return null;
+    it = { ...localItem(f, key), offline: true };
+  }
+  return { ...it, sub: p.name, ref, ri };
+}
+function playlistItems(p, order) {
+  const list = p.items.map((r, i) => resolveRef(r, i, p)).filter(Boolean);
+  return order ? order.map(i => list[i]).filter(Boolean) : list;
+}
+function buildQueue(desc) {
+  if (!desc) return [];
+  if (desc.type === "online") return onlineItems();
+  if (desc.type === "local") return localItems();
+  const p = playlists.find(x => x.id === desc.id);
+  return p ? playlistItems(p, desc.order) : [];
+}
+const refOf = it => it.ref ?? (it.local ? (it.num || "l:" + it.id) : it.num);
+function metaOf(it) {
+  if (it.local && !it.num) return t("localFile");
+  if (it.local && !it.offline) return it.file;
+  return `${it.meaning} · ${it.ayahs} ${t("ayahs")}`;
+}
+function parseNums(str) {
+  const nums = [], bad = [];
+  str.replace(/[–—]/g, "-").replace(/\s*-\s*/g, "-").replace(/\bto\b/gi, "-").split(/[\s,;/]+/).filter(Boolean).forEach(tok => {
+    let m;
+    if ((m = tok.match(/^(\d{1,3})-(\d{1,3})$/))) {
+      const a = +m[1], b = +m[2];
+      if (a < 1 || a > 114 || b < 1 || b > 114) return bad.push(tok);
+      for (let n = a; a <= b ? n <= b : n >= b; n += a <= b ? 1 : -1) nums.push(n);
+    } else if (/^\d{1,3}$/.test(tok) && +tok >= 1 && +tok <= 114) nums.push(+tok);
+    else bad.push(tok);
+  });
+  return { nums, bad };
+}
 
 /* ---------- rendering ---------- */
 function applyLang(animate) {
@@ -425,49 +642,158 @@ function applyLang(animate) {
   $("reciter").title = t("reciter");
   [["repeat","repeat"],["prev","prev"],["next","next"],["playPause","playPause"],["auto","auto"]].forEach(([id, k]) => $(id).title = $(id).ariaLabel = t(k));
 }
-function render() {
-  const raw = $("search").value.trim(), f = raw.toLowerCase();
-  const items = currentItems(), list = $("list");
+const searchText = () => $("search").value.trim();
+function matches(it, meta) {
+  const raw = searchText(), f = raw.toLowerCase();
+  return !f || String(it.num) === f || [it.title, it.en, it.ta, meta].some(v => v && v.toLowerCase().includes(f)) || (it.ar && it.ar.includes(raw));
+}
+function render(noAnim) {
+  const list = $("list");
   list.innerHTML = ""; rowEls.clear();
-  $("localCount").textContent = local.length ? ` (${local.length})` : "";
-  if (state.tab === "local") {
-    const add = document.createElement("button");
-    add.className = "add glass fx";
-    add.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> ${t("addFiles")}`;
-    add.onclick = addFiles;
-    list.appendChild(add);
-    if (!local.length) {
-      list.insertAdjacentHTML("beforeend", `<div class="empty"><div class="big">🎧</div>${t("emptyLocal")}</div>`);
-      return updateRows();
-    }
-  }
-  let shown = 0;
-  items.forEach((it, i) => {
-    const meta = metaOf(it);
-    if (f && !(String(it.num) === f || [it.title, it.en, it.ta, meta].some(v => v && v.toLowerCase().includes(f)) || (raw && it.ar.includes(raw)))) return;
-    const row = document.createElement("div");
-    row.className = "sura glass";
-    row.style.animationDelay = Math.min(shown++, 14) * 40 + "ms";
-    row.innerHTML = `
-      <div class="num"><span>${it.num ?? "♪"}</span><div class="eq"><i></i><i></i><i></i><i></i></div></div>
-      <div class="info"><div class="en">${esc(it.title)}</div><div class="meta">${esc(meta)}</div></div>
-      ${it.ar ? `<div class="arname arabic">${it.ar}</div>` : ""}
-      ${it.local ? `<button class="del fx" aria-label="${t("remove")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>` : ""}
-      <button class="play fx" aria-label="${esc(it.title)}">${ICONS}</button>`;
-    row.onclick = e => {
-      if (e.target.closest(".del")) return removeLocal(it.id, row);
-      if (it.key === activeKey()) toggle(); else playFrom(items, i, true);
-    };
-    list.appendChild(row); rowEls.set(it.key, row);
-  });
-  if (!shown && items.length) list.insertAdjacentHTML("beforeend", `<div class="empty">${t("noMatch")} “${esc(raw)}”</div>`);
+  list.classList.toggle("noanim", !!noAnim);
+  $("localCount").textContent = local.length ? ` ${local.length}` : "";
+  $("plCount").textContent = playlists.length ? ` ${playlists.length}` : "";
+  if (state.tab === "online") renderRows(onlineItems(), { type: "online" });
+  else if (state.tab === "local") renderLocal();
+  else if (state.openPl && playlists.some(p => p.id === state.openPl)) renderPlaylist();
+  else { state.openPl = null; renderPlaylists(); }
   updateRows();
 }
+function row(it, i, items, desc, n, opts = {}) {
+  const meta = metaOf(it);
+  const el = document.createElement("div");
+  el.className = "sura glass" + (opts.edit ? " edit" : "");
+  el.style.animationDelay = Math.min(n, 14) * 40 + "ms";
+  if (it.ri != null) el.dataset.ri = it.ri;
+  const acts = opts.edit
+    ? `<button class="mini fx" data-a="up" aria-label="${t("up")}">${svg(P.up, 20)}</button>
+       <button class="mini fx" data-a="down" aria-label="${t("down")}">${svg(P.down, 20)}</button>
+       <button class="mini danger fx" data-a="rm" aria-label="${t("remove")}">${svg(P.close, 16)}</button>`
+    : `<button class="mini fx" data-a="more" aria-label="${t("more")}">${svg(P.more, 18)}</button>
+       <button class="play fx" aria-label="${esc(it.title)}">${ICONS}</button>`;
+  el.innerHTML = `
+    <div class="num"><span>${it.num ?? "♪"}</span><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+    <div class="info"><div class="en">${esc(it.title)}${it.offline ? `<span class="tag">${t("offline")}</span>` : ""}</div><div class="meta">${esc(meta)}</div></div>
+    ${it.ar ? `<div class="arname arabic">${it.ar}</div>` : ""}
+    <div class="acts">${acts}</div>`;
+  el.onclick = e => {
+    const a = e.target.closest("[data-a]")?.dataset.a;
+    if (a === "more") return moreSheet(it, desc);
+    if (a === "up" || a === "down") return moveItem(it.ri, a === "up" ? -1 : 1, el);
+    if (a === "rm") return removePlItem(it.ri, el);
+    if (opts.edit) return;
+    if (it.key === activeKey()) toggle(); else playFrom(items, i, true, desc);
+  };
+  rowEls.set(it.key, el);
+  return el;
+}
+function renderRows(items, desc, opts) {
+  const list = $("list");
+  let n = 0;
+  items.forEach((it, i) => { if (matches(it, metaOf(it))) list.appendChild(row(it, i, items, desc, n++, opts)); });
+  if (!n && items.length) list.insertAdjacentHTML("beforeend", `<div class="empty">${t("noMatch")} “${esc(searchText())}”</div>`);
+}
+function addButtons(btns) {
+  const wrap = document.createElement("div"); wrap.className = "add-row";
+  btns.forEach(([icon, label, fn]) => {
+    const b = document.createElement("button"); b.className = "add glass fx";
+    b.innerHTML = `${svg(icon, 20)}<span>${label}</span>`; b.onclick = fn; wrap.appendChild(b);
+  });
+  $("list").appendChild(wrap);
+}
+function renderLocal() {
+  addButtons([[P.plus, t("addFiles"), addFiles], [P.folder, t("addFolder"), addFolder]]);
+  if (!local.length) return $("list").insertAdjacentHTML("beforeend", `<div class="empty"><div class="big">🎧</div>${t("emptyLocal")}</div>`);
+  renderRows(localItems(), { type: "local" });
+}
+function renderPlaylists() {
+  addButtons([[P.plus, t("newPlaylist"), () => createSheet()]]);
+  const list = $("list"), f = searchText().toLowerCase();
+  if (!playlists.length) return list.insertAdjacentHTML("beforeend", `<div class="empty"><div class="big">📜</div>${t("emptyPlaylists")}</div>`);
+  let n = 0;
+  playlists.forEach(p => {
+    if (f && !p.name.toLowerCase().includes(f)) return;
+    const items = playlistItems(p);
+    const preview = items.slice(0, 4).map(x => x.num ? `${x.num}. ${x.title}` : x.title).join(" · ") + (items.length > 4 ? " …" : "");
+    const card = document.createElement("div");
+    card.className = "plcard glass"; card.style.animationDelay = Math.min(n++, 14) * 40 + "ms";
+    card.innerHTML = `
+      <div class="plicon"><span class="n">${svg(P.queue, 26)}</span><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+      <div class="info"><div class="en">${esc(p.name)}</div><div class="meta">${t("suras", items.length)}${preview ? " · " + esc(preview) : ""}</div></div>
+      <div class="acts"><button class="play fx" aria-label="${t("playAll")}">${ICONS}</button></div>`;
+    card.onclick = e => {
+      if (e.target.closest(".play")) {
+        if (state.desc?.type === "pl" && state.desc.id === p.id && state.index >= 0) return toggle();
+        return playFrom(items, 0, true, { type: "pl", id: p.id });
+      }
+      haptic(); openPlaylist(p.id);
+    };
+    list.appendChild(card); rowEls.set("card:" + p.id, card);
+  });
+  if (!n) list.insertAdjacentHTML("beforeend", `<div class="empty">${t("noMatch")} “${esc(searchText())}”</div>`);
+}
+const currentPl = () => playlists.find(p => p.id === state.openPl);
+function renderPlaylist() {
+  const p = currentPl(), list = $("list"), items = playlistItems(p), edit = state.editPl;
+  const head = document.createElement("div");
+  head.className = "pl-head glass";
+  head.innerHTML = `
+    <div class="pl-top">
+      <button class="mini fx" data-a="back" aria-label="${t("back")}">${svg(P.back, 22)}</button>
+      <div class="pl-title"><div class="name">${esc(p.name)}</div><div class="meta">${t("suras", items.length)}</div></div>
+    </div>
+    ${edit ? `
+    <div class="editor">
+      <label class="sh-label">${t("playlistName")}</label>
+      <div class="field glass"><input id="edName" maxlength="40" value="${esc(p.name)}"></div>
+      <label class="sh-label">${t("addSuras")}</label>
+      <div class="line"><div class="field glass"><input id="edNums" placeholder="${t("numbersHint")}" autocomplete="off"></div>
+        <button class="btn gold fx" data-a="addnums">${svg(P.plus, 18)}${t("add")}</button></div>
+      <div class="preview" id="edPrev"></div>
+      <div class="pl-actions">
+        <button class="btn danger fx" data-a="delete">${svg(P.trash, 18)}${t("deletePl")}</button>
+        <button class="btn gold grow fx" data-a="done">${svg(P.check, 18)}${t("done")}</button>
+      </div>
+    </div>` : `
+    <div class="pl-actions">
+      <button class="btn gold grow fx" data-a="playall">${svg(P.play, 18)}${t("playAll")}</button>
+      <button class="btn fx" data-a="shuffle">${svg(P.shuffle, 18)}${t("shuffle")}</button>
+      <button class="btn fx" data-a="edit">${svg(P.edit, 18)}${t("edit")}</button>
+    </div>`}`;
+  head.onclick = e => {
+    const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    haptic();
+    if (a === "back") closePlaylist();
+    else if (a === "playall") playFrom(items, 0, false, { type: "pl", id: p.id });
+    else if (a === "shuffle") {
+      const order = items.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      playFrom(playlistItems(p, order), 0, false, { type: "pl", id: p.id, order });
+      toast(t("shuffle"));
+    }
+    else if (a === "edit") { state.editPl = true; render(); }
+    else if (a === "done") { state.editPl = false; toast(t("saved")); render(); }
+    else if (a === "delete") confirmDelete(p);
+    else if (a === "addnums") addNumsToPlaylist(p);
+  };
+  list.appendChild(head);
+  if (edit) {
+    const name = head.querySelector("#edName"), nums = head.querySelector("#edNums");
+    name.oninput = () => { p.name = name.value.trim() || t("myPlaylist"); head.querySelector(".pl-title .name").textContent = p.name; savePlaylists(); };
+    name.onchange = () => resyncQueue(false);
+    nums.oninput = () => previewNums(nums.value, head.querySelector("#edPrev"));
+    nums.onkeydown = e => { if (e.key === "Enter") addNumsToPlaylist(p); };
+  }
+  if (!items.length) return list.insertAdjacentHTML("beforeend", `<div class="empty">${t("emptyPl")}</div>`);
+  if (edit) items.forEach((it, i) => list.appendChild(row(it, i, items, null, i, { edit: true })));
+  else renderRows(items, { type: "pl", id: p.id });
+}
 function updateRows() {
-  const k = activeKey();
+  const k = activeKey(), plId = state.desc?.type === "pl" && state.index >= 0 ? state.desc.id : null;
   rowEls.forEach((el, key) => {
-    el.classList.toggle("active", key === k);
-    el.classList.toggle("playing", key === k && state.playing);
+    const on = key.startsWith("card:") ? key === "card:" + plId : key === k;
+    el.classList.toggle("active", on);
+    el.classList.toggle("playing", on && state.playing);
   });
 }
 function updatePlayer() {
@@ -476,7 +802,7 @@ function updatePlayer() {
   lastKey = key; lastIndex = state.index;
   $("nowTitle").textContent = it ? (it.num ? `${it.num}. ${it.title}` : it.title) : t("choose");
   $("nowAr").textContent = it?.ar || "";
-  $("nowSub").textContent = it ? (state.error ? t("loadError") : state.loading && state.playing ? t("loading") : it.local ? t("myDownloads") : reciterName()) : t("tapAny");
+  $("nowSub").textContent = it ? (state.error ? t("loadError") : state.loading && state.playing ? t("loading") : subOf(it)) : t("tapAny");
   document.body.classList.toggle("is-playing", state.playing);
   $("playPause").classList.toggle("playing", state.playing);
   $("playPause").classList.toggle("loading", state.playing && state.loading);
@@ -486,6 +812,7 @@ function updatePlayer() {
     $("seek").value = p; $("seek").style.setProperty("--p", p + "%");
   }
 }
+const subOf = it => it.sub ? `${it.sub} · ${it.local ? t("offline") : reciterName()}` : it.local ? t("myDownloads") : reciterName();
 const refresh = () => { updateRows(); updatePlayer(); };
 
 /* exclusive sura-switch animation: splash card + gold rings + star burst, player flip, title slide, row pop */
@@ -494,47 +821,211 @@ function onSwitch(it, back) {
   const now = $("now"); now.classList.toggle("back", back); restart(now, "swap");
   if (quietSwitch) { quietSwitch = false; return; }
   restart($("player"), "flip");
-  const row = rowEls.get(it.key);
-  if (row) { restart(row, "just"); row.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  const r = rowEls.get(it.key);
+  if (r) { restart(r, "just"); r.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   $("spAr").textContent = it.ar || "♪";
   $("spEn").textContent = it.num ? `${it.num} · ${it.title}` : it.title;
-  $("spMeta").textContent = it.local ? t("myDownloads") : `${it.meaning} · ${it.ayahs} ${t("ayahs")}`;
+  $("spMeta").textContent = it.sub || (it.local ? t("myDownloads") : `${it.meaning} · ${it.ayahs} ${t("ayahs")}`);
   const sp = $("splash"); restart(sp, "show");
   clearTimeout(splashTimer); splashTimer = setTimeout(() => sp.classList.remove("show"), 1700);
 }
 
 function toast(msg) {
   const el = $("toast"); el.textContent = msg; el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+/* ---------- bottom sheet (menus, forms) ---------- */
+function openSheet(html, bind) {
+  const panel = $("sheet").querySelector(".sheet-panel");
+  panel.innerHTML = html; panel.scrollTop = 0;
+  bind && bind(panel);
+  $("sheet").classList.add("open"); haptic();
+}
+const closeSheet = () => $("sheet").classList.remove("open");
+const sheetOpen = () => $("sheet").classList.contains("open");
+$("sheet").querySelector(".sheet-bg").onclick = closeSheet;
+const item = (a, icon, label, extra = "") => `<button class="sh-item fx" data-a="${a}">${svg(icon, 20)}<span>${label}</span>${extra}</button>`;
+const btnRow = (ok, okLabel, danger) => `<div class="btn-row"><button class="btn fx" data-a="cancel">${t("cancel")}</button><button class="btn ${danger ? "danger" : "gold"} fx" data-a="${ok}">${okLabel}</button></div>`;
+
+function moreSheet(it, desc) {
+  const title = it.num ? `${it.num}. ${it.title}` : it.title;
+  openSheet(`<div class="sh-title">${esc(title)}</div>${it.local && it.file ? `<div class="sh-sub">${esc(it.file)}</div>` : ""}
+    <div class="sh-list">
+      ${item("add", P.queue, t("addToPl"))}
+      ${desc?.type === "local" ? item("num", P.edit, t("setNumber")) + item("rm", P.trash, t("remove")) : ""}
+      ${desc?.type === "pl" ? item("rmpl", P.trash, t("removeFromPl")) : ""}
+    </div>`, panel => panel.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+      if (a === "add") addToPlaylistSheet(refOf(it));
+      else if (a === "num") setNumberSheet(it.id);
+      else if (a === "rm") { closeSheet(); removeLocal(it.id, rowEls.get(it.key)); }
+      else if (a === "rmpl") { closeSheet(); removePlItem(it.ri, rowEls.get(it.key)); }
+    });
+}
+function addToPlaylistSheet(ref) {
+  openSheet(`<div class="sh-title">${t("addToPl")}</div>
+    <div class="sh-list">
+      ${playlists.map(p => item("pl:" + p.id, P.queue, esc(p.name), `<span class="cnt">${t("suras", playlistItems(p).length)}</span>`)).join("")}
+      ${item("new", P.plus, t("newWithThis"))}
+    </div>`, panel => panel.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+      if (a === "new") return createSheet([ref]);
+      const p = playlists.find(x => "pl:" + x.id === a); if (!p) return;
+      p.items.push(ref); savePlaylists(); resyncQueue(false);
+      closeSheet(); haptic(); toast(t("addedTo", p.name));
+      if (state.tab === "pl") render(true); else $("plCount").textContent = ` ${playlists.length}`;
+    });
+}
+const TEMPLATES = [["tplQuls", "112-114"], ["tplLast10", "105-114"], ["tplJuzAmma", "78-114"], ["tplKahf", "18"], ["tplMulk", "32, 67"], ["tplRahman", "36, 55, 56"]];
+function previewNums(value, el, extra = 0) {
+  const { nums, bad } = parseNums(value);
+  el.classList.toggle("bad", bad.length > 0);
+  if (bad.length) return el.textContent = t("badNums", bad.join(", "));
+  const names = nums.slice(0, 6).map(n => `${n}. ${suraName(n - 1)}`).join(" · ");
+  el.textContent = nums.length || extra ? `${t("suras", nums.length + extra)}${names ? ": " + names : ""}${nums.length > 6 ? " …" : ""}` : "";
+}
+function createSheet(pre = []) {
+  const preNums = pre.filter(r => typeof r === "number"), extras = pre.filter(r => typeof r !== "number");
+  openSheet(`<div class="sh-title">${t("newPlaylist")}</div>
+    <label class="sh-label">${t("playlistName")}</label>
+    <div class="field glass"><input id="plName" maxlength="40" placeholder="${t("myPlaylist")}"></div>
+    <label class="sh-label">${t("suraNumbers")}</label>
+    <div class="field glass"><input id="plNums" placeholder="${t("numbersHint")}" autocomplete="off" value="${preNums.join(", ")}"></div>
+    ${extras.length ? `<div class="sh-sub">${t("localFiles", extras.length)}</div>` : ""}
+    <label class="sh-label">${t("quickAdd")}</label>
+    <div class="chips">${TEMPLATES.map(([k], i) => `<button class="chip fx" data-i="${i}">${t(k)}</button>`).join("")}</div>
+    <div class="preview" id="plPrev"></div>
+    ${btnRow("ok", t("create"))}`, panel => {
+      const name = panel.querySelector("#plName"), nums = panel.querySelector("#plNums"), prev = panel.querySelector("#plPrev");
+      const upd = () => previewNums(nums.value, prev, extras.length);
+      nums.oninput = upd; upd();
+      panel.onclick = e => {
+        const chip = e.target.closest(".chip");
+        if (chip) {
+          const [k, v] = TEMPLATES[+chip.dataset.i];
+          nums.value = nums.value.trim() ? nums.value.trim().replace(/,$/, "") + ", " + v : v;
+          if (!name.value.trim()) name.value = t(k).split(" · ")[0];
+          haptic(); restart(chip, "pop"); return upd();
+        }
+        const a = e.target.closest("[data-a]")?.dataset.a;
+        if (a === "cancel") return closeSheet();
+        if (a !== "ok") return;
+        const { nums: list, bad } = parseNums(nums.value);
+        if (bad.length) return toast(t("badNums", bad.join(", ")));
+        if (!list.length && !extras.length) return toast(t("needNums"));
+        const p = { id: uid(), name: name.value.trim() || t("myPlaylist"), items: [...list, ...extras] };
+        playlists.push(p); savePlaylists(); closeSheet(); toast(t("created", p.name));
+        state.openPl = p.id; state.editPl = false; setTab("pl", true);
+      };
+    });
+}
+function confirmDelete(p) {
+  openSheet(`<div class="sh-title">${esc(t("confirmDelete", p.name))}</div>${btnRow("yes", t("del"), true)}`, panel => panel.onclick = e => {
+    const a = e.target.closest("[data-a]")?.dataset.a;
+    if (a === "cancel") closeSheet();
+    if (a !== "yes") return;
+    playlists = playlists.filter(x => x !== p); savePlaylists();
+    closeSheet(); state.openPl = null; state.editPl = false; toast(t("deleted")); render();
+  });
+}
+function setNumberSheet(id) {
+  const f = local.find(x => x.id === id); if (!f) return;
+  openSheet(`<div class="sh-title">${t("setNumber")}</div><div class="sh-sub">${esc(f.name)}</div>
+    <label class="sh-label">${t("setNumberHint")}</label>
+    <div class="field glass"><input id="numIn" type="number" inputmode="numeric" min="1" max="114" value="${fileNum(f) || ""}"></div>
+    <div class="preview" id="numPrev"></div>${btnRow("ok", t("save"))}`, panel => {
+      const inp = panel.querySelector("#numIn"), prev = panel.querySelector("#numPrev");
+      const val = () => { const n = +inp.value; return Number.isInteger(n) && n >= 1 && n <= 114 ? n : null; };
+      const upd = () => { const n = val(); prev.classList.toggle("bad", !n && inp.value !== ""); prev.textContent = n ? `${n}. ${suraName(n - 1)} · ${SURAS[n - 1][0]}` : inp.value ? t("invalidNum") : ""; };
+      inp.oninput = upd; upd();
+      panel.onclick = e => {
+        const a = e.target.closest("[data-a]")?.dataset.a;
+        if (a === "cancel") return closeSheet();
+        if (a !== "ok") return;
+        const n = val(); if (!n) return toast(t("invalidNum"));
+        f.n = n; saveLocal(); closeSheet(); toast(t("saved")); resyncQueue(false); render(true);
+      };
+    });
+}
+
+/* ---------- playlist editing ---------- */
+function openPlaylist(id) { state.openPl = id; state.editPl = false; window.scrollTo({ top: 0 }); render(); }
+function closePlaylist() { state.openPl = null; state.editPl = false; render(); }
+function addNumsToPlaylist(p) {
+  const inp = $("edNums"); if (!inp) return;
+  const { nums, bad } = parseNums(inp.value);
+  if (bad.length) return toast(t("badNums", bad.join(", ")));
+  if (!nums.length) return toast(t("needNums"));
+  p.items.push(...nums); savePlaylists(); resyncQueue(false);
+  toast(t("addedN", nums.length)); render(true);
+  setTimeout(() => { const last = $("list").lastElementChild; last && last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 50);
+}
+function moveItem(ri, dir, el) {
+  const p = currentPl(); if (!p) return;
+  const j = ri + dir; if (j < 0 || j >= p.items.length) return;
+  const other = $("list").querySelector(`.sura[data-ri="${j}"]`);
+  haptic();
+  const commit = () => { [p.items[ri], p.items[j]] = [p.items[j], p.items[ri]]; savePlaylists(); resyncQueue(true); render(true); };
+  if (!other) return commit();
+  const dy = other.getBoundingClientRect().top - el.getBoundingClientRect().top;
+  [el, other].forEach(r => r.style.transition = "transform .32s var(--spring)");
+  el.style.transform = `translateY(${dy}px) scale(1.02)`; el.style.zIndex = 2;
+  other.style.transform = `translateY(${-dy}px)`;
+  setTimeout(commit, 330);
+}
+function removePlItem(ri, el) {
+  const p = currentPl(); if (!p) return;
+  haptic(); el && el.classList.add("leaving");
+  setTimeout(() => { p.items.splice(ri, 1); savePlaylists(); resyncQueue(true); render(true); }, el ? 340 : 0);
+}
+// After a list changes, rebuild the playing queue and keep the current sura playing.
+function resyncQueue(dropOrder) {
+  if (!state.desc || state.index < 0) return;
+  const cur = state.queue[state.index];
+  if (dropOrder && state.desc.order) state.desc = { type: state.desc.type, id: state.desc.id };
+  const items = buildQueue(state.desc); if (!items.length) return;
+  let idx = items.findIndex(x => x.key === cur?.key && x.url === cur?.url);
+  if (idx < 0) idx = items.findIndex(x => x.url === cur?.url);
+  if (idx < 0) idx = Math.min(state.index, items.length - 1);
+  state.queue = items; state.index = idx; lastKey = activeKey(); lastIndex = idx;
+  localStorage.qDesc = JSON.stringify(state.desc);
+  if (NATIVE) sendQueue(items, idx, false);
+  updatePlayer();
 }
 
 /* ---------- playback ---------- */
 function sendQueue(items, i, autoplay) {
   NATIVE.setQueue(JSON.stringify(items.map(x => ({
-    url: x.url, title: x.num ? `${x.num}. ${x.title}` : x.title,
-    subtitle: x.local ? t("myDownloads") : reciterName() }))), i, autoplay);
+    url: x.url, title: x.num ? `${x.num}. ${x.title}` : x.title, subtitle: subOf(x) }))), i, autoplay);
 }
-function playFrom(items, i, userTap) {
+function playFrom(items, i, userTap, desc) {
   if (!items.length) return toast(t("nothing"));
-  state.queue = items; state.index = i; state.error = false;
-  localStorage.qTab = items[0].local ? "local" : "online";
+  state.queue = items; state.index = i; state.error = false; state.desc = desc;
+  localStorage.qDesc = JSON.stringify(desc);
   if (NATIVE) { sendQueue(items, i, true); state.playing = true; state.loading = true; state.pos = 0; state.dur = 0; }
   else { audio.src = items[i].url; audio.play().catch(() => {}); }
   if (userTap) haptic();
   refresh();
 }
+function currentContext() {
+  if (state.tab === "online") return [onlineItems(), { type: "online" }];
+  if (state.tab === "local") return [localItems(), { type: "local" }];
+  const p = currentPl() || playlists[0];
+  return p ? [playlistItems(p), { type: "pl", id: p.id }] : [[], null];
+}
 function toggle() {
-  if (state.index < 0) return playFrom(currentItems(), 0, true);
+  if (state.index < 0) { const [items, desc] = currentContext(); return playFrom(items, 0, true, desc); }
   haptic();
   if (NATIVE) NATIVE.toggle(); else audio.paused ? audio.play().catch(() => {}) : audio.pause();
 }
 function step(d) {
-  if (state.index < 0) return playFrom(currentItems(), 0, true);
+  if (state.index < 0) return toggle();
   haptic();
   if (NATIVE) return d > 0 ? NATIVE.next() : NATIVE.prev();
   if (d < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
   const n = state.index + d;
-  if (n >= 0 && n < state.queue.length) playFrom(state.queue, n);
+  if (n >= 0 && n < state.queue.length) playFrom(state.queue, n, false, state.desc);
 }
 
 // browser player
@@ -545,14 +1036,17 @@ audio.onpause = () => { state.playing = false; refresh(); };
 audio.ontimeupdate = () => { state.pos = audio.currentTime; state.dur = audio.duration || 0; updatePlayer(); };
 audio.onended = () => {
   if (state.repeat) { audio.currentTime = 0; audio.play(); }
-  else if (state.autoNext && state.index + 1 < state.queue.length) playFrom(state.queue, state.index + 1);
+  else if (state.autoNext && state.index + 1 < state.queue.length) playFrom(state.queue, state.index + 1, false, state.desc);
   else { state.playing = false; refresh(); }
 };
 audio.onerror = () => { if (state.index >= 0 && audio.getAttribute("src")) { state.error = true; state.playing = false; toast(t("loadError")); refresh(); } };
 
 // Android player → page
 window.__nativeState = s => {
-  if (!state.queue.length && s.index >= 0) { state.queue = localStorage.qTab === "local" ? localItems() : onlineItems(); quietSwitch = true; }
+  if (!state.queue.length && s.index >= 0) {
+    state.desc = load("qDesc", null) || { type: localStorage.qTab === "local" ? "local" : "online" };
+    state.queue = buildQueue(state.desc); quietSwitch = true;
+  }
   state.index = s.index; state.playing = s.playing; state.loading = s.loading;
   state.pos = s.pos / 1000; state.dur = s.dur / 1000;
   if (s.error && !state.error) toast(t("loadError"));
@@ -563,46 +1057,64 @@ window.__setInsets = (top, bottom) => {
   document.documentElement.style.setProperty("--safe-top", top + "px");
   document.documentElement.style.setProperty("--safe-bottom", bottom + "px");
 };
+// Android Back button: close a sheet / playlist / tab before leaving the app
+window.__back = () => {
+  if (sheetOpen()) { closeSheet(); return true; }
+  if (state.tab === "pl" && state.editPl) { state.editPl = false; render(); return true; }
+  if (state.tab === "pl" && state.openPl) { closePlaylist(); return true; }
+  if (state.tab !== "online") { setTab("online"); return true; }
+  return false;
+};
 
 /* ---------- local files ---------- */
 function addFiles() { haptic(); if (NATIVE) NATIVE.pickFiles(); else $("filePick").click(); }
-function addLocal(files) {
+function addFolder() { haptic(); if (NATIVE && NATIVE.pickFolder) NATIVE.pickFolder(); else $("folderPick").click(); }
+function addLocal(files, skipped = 0) {
   let added = 0;
-  files.forEach(f => { if (!local.some(x => x.uri === f.uri)) { local.push({ id: uid(), uri: f.uri, name: f.name }); added++; } });
-  if (NATIVE) localStorage.localFiles = JSON.stringify(local);
-  toast(added ? t("added", added) : t("already"));
+  files.forEach(f => { if (!local.some(x => x.uri === f.uri)) { local.push({ id: uid(), uri: f.uri, name: f.name || "audio" }); added++; } });
+  saveLocal();
+  const msg = added ? t("added", added) : files.length ? t("already") : t("noAudio");
+  toast(skipped ? `${msg} · ${t("skipped", skipped)}` : msg);
+  if (added) resyncQueue(false);
   setTab("local", true);
 }
-window.__filesPicked = files => addLocal(files);
-$("filePick").onchange = e => {
-  addLocal([...e.target.files].map(f => ({ uri: URL.createObjectURL(f), name: f.name })));
+window.__filesPicked = (files, skipped) => addLocal(files || [], skipped || 0);
+window.__scanning = () => toast(t("scanning"));
+const pickInput = e => {
+  const all = [...e.target.files], ok = all.filter(f => f.type.startsWith("audio/") || AUDIO_EXT.test(f.name));
+  addLocal(ok.map(f => ({ uri: URL.createObjectURL(f), name: f.name })), all.length - ok.length);
   e.target.value = "";
 };
-function removeLocal(id, row) {
+$("filePick").onchange = pickInput;
+$("folderPick").onchange = pickInput;
+function removeLocal(id, el) {
   const f = local.find(x => x.id === id); if (!f) return;
-  haptic(); row.classList.add("leaving");
+  haptic(); el && el.classList.add("leaving");
   setTimeout(() => {
-    local = local.filter(x => x.id !== id);
-    if (NATIVE) { localStorage.localFiles = JSON.stringify(local); NATIVE.forget(f.uri); }
-    toast(t("removed")); render();
-  }, 340);
+    local = local.filter(x => x.id !== id); saveLocal();
+    if (NATIVE) NATIVE.forget(f.uri);
+    toast(t("removed")); render(true);
+  }, el ? 340 : 0);
 }
 
 /* ---------- controls ---------- */
 function setTab(tab, force) {
   if (tab === state.tab && !force) return;
+  if (tab !== state.tab) { state.openPl = tab === "pl" ? state.openPl : null; state.editPl = false; }
   state.tab = tab; $("tabs").dataset.tab = tab;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
   window.scrollTo({ top: 0, behavior: "smooth" });
   render();
 }
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { haptic(); setTab(b.dataset.t); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  haptic();
+  if (b.dataset.t === "pl" && state.tab === "pl" && state.openPl) return closePlaylist();
+  setTab(b.dataset.t);
+});
 document.querySelectorAll("#lang button").forEach(b => b.onclick = () => {
   if (b.dataset.l === lang) return;
   haptic(); lang = b.dataset.l; localStorage.lang = lang;
-  if (state.queue.length) { state.queue = state.queue[0].local ? localItems() : onlineItems(); lastKey = activeKey(); }
-  applyLang(true); render(); updatePlayer(); toast(t("langSet"));
-  if (NATIVE && state.index >= 0) sendQueue(state.queue, state.index, false);  // refresh notification text (keeps playback)
+  applyLang(true); render(true); resyncQueue(false); updatePlayer(); toast(t("langSet"));
 });
 $("playPause").onclick = toggle;
 $("prev").onclick = () => step(-1);
@@ -610,12 +1122,17 @@ $("next").onclick = () => step(1);
 function syncOptions() { NATIVE && NATIVE.setOptions(state.repeat, state.autoNext); }
 $("repeat").onclick = e => { haptic(); state.repeat = !state.repeat; e.currentTarget.classList.toggle("on", state.repeat); syncOptions(); toast(t(state.repeat ? "repeatOn" : "repeatOff")); };
 $("auto").onclick = e => { haptic(); state.autoNext = !state.autoNext; e.currentTarget.classList.toggle("on", state.autoNext); syncOptions(); toast(t(state.autoNext ? "autoOn" : "autoOff")); };
-$("search").oninput = render;
+$("search").oninput = () => render(true);
 $("reciter").onchange = () => {
   localStorage.reciter = $("reciter").value; haptic(); toast(`${t("reciter")}: ${reciterName()}`);
-  if (state.queue.length && !state.queue[0].local && state.index >= 0) {
-    if (state.playing) { quietSwitch = true; lastKey = null; playFrom(onlineItems(), state.index); }
-    else { state.queue = onlineItems(); if (NATIVE) sendQueue(state.queue, state.index, false); else audio.src = state.queue[state.index].url; lastKey = activeKey(); updatePlayer(); }
+  if (state.index < 0 || !state.desc) return;
+  const cur = state.queue[state.index], items = buildQueue(state.desc);
+  if (!items.length) return;
+  if (cur && !cur.local && state.playing) { quietSwitch = true; lastKey = null; playFrom(items, state.index, false, state.desc); }
+  else {
+    state.queue = items; lastKey = activeKey();
+    if (NATIVE) sendQueue(items, state.index, false); else if (cur && !cur.local) audio.src = items[state.index].url;
+    updatePlayer();
   }
 };
 $("seek").oninput = e => { dragging = true; e.target.style.setProperty("--p", e.target.value + "%"); $("cur").textContent = fmt(e.target.value / 100 * state.dur); };
@@ -627,14 +1144,22 @@ $("seek").onchange = e => {
 
 // ripple on every button / card
 document.addEventListener("pointerdown", e => {
-  const b = e.target.closest(".fx, .sura"); if (!b) return;
+  const b = e.target.closest(".fx, .sura, .plcard"); if (!b) return;
   const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
   const sp = document.createElement("span"); sp.className = "ripple";
   sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
   b.appendChild(sp); setTimeout(() => sp.remove(), 700);
 });
 // compact header on scroll
-addEventListener("scroll", () => $("header").classList.toggle("compact", scrollY > 60), { passive: true });
+// shrink the header while scrolling down, bring it back when scrolling up
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, h = $("header");
+  if (y < 60 || $("header").contains(document.activeElement)) h.classList.remove("compact");
+  else if (y > lastY + 6) h.classList.add("compact");
+  else if (y < lastY - 6) h.classList.remove("compact");
+  lastY = y;
+}, { passive: true });
 
 /* ---------- init ---------- */
 if (localStorage.reciter) $("reciter").value = localStorage.reciter;
