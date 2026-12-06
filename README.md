@@ -7,7 +7,7 @@ Listen to all 114 suras of the Quran, with the screen in **English or Tamil (த
 
 <img src="preview.png" width="300" alt="Qur'an Player screen"> <img src="icon-preview.png" width="420" alt="Qur'an Player app icon">
 
-**Download the Android app (v1.1):** [`apk/Quran-Player-v1.1.apk`](apk/Quran-Player-v1.1.apk)
+**Download the Android app (v1.2):** [`apk/Quran-Player-v1.2.apk`](apk/Quran-Player-v1.2.apk), a release build signed by Pixel Pluse
 
 Features
 - All 114 suras, with Arabic, English and Tamil names and meanings, and 7 reciters
@@ -29,7 +29,16 @@ Features
 Build the APK yourself (needs the Android SDK and Java 17 or newer):
 ```
 cd android
-./gradlew assembleDebug        # → app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug        # test build → app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Signed release builds (APK to share, AAB for the Play Store) need the release key, which is kept out of this repo.
+Put `keystore.properties` (storeFile, storePassword, keyAlias, keyPassword) in `android/`, then:
+```
+./gradlew assembleRelease bundleRelease
+# → app/build/outputs/apk/release/app-release.apk
+# → app/build/outputs/bundle/release/app-release.aab   (upload this to Google Play)
+```
+Every future update must be signed with the same key, so keep the key file and its password backed up.
 
 Online recitations are streamed from the free islamic.network Quran audio service.

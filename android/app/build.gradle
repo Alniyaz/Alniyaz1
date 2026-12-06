@@ -2,6 +2,12 @@ plugins {
     id 'com.android.application'
 }
 
+// Release signing key. Its details live in keystore.properties, which is NEVER committed.
+// Put that file at android/keystore.properties, or point QP_KEYSTORE_PROPS at it.
+def keystoreProps = new Properties()
+def keystorePropsFile = file(System.getenv('QP_KEYSTORE_PROPS') ?: rootProject.file('keystore.properties'))
+if (keystorePropsFile.exists()) { keystorePropsFile.withInputStream { keystoreProps.load(it) } }
+
 android {
     namespace 'com.pixelpluse.quranplayer'
     compileSdk 35
@@ -10,12 +16,26 @@ android {
         applicationId 'com.pixelpluse.quranplayer'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
     }
 
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (keystoreProps['storeFile']) signingConfig signingConfigs.release
+        }
     }
 
     compileOptions {
