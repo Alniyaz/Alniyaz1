@@ -104,7 +104,7 @@ public class PlayerService extends Service implements
                 .setOnAudioFocusChangeListener(this)
                 .build();
 
-        session = new MediaSession(this, "QuranPlayer");
+        session = new MediaSession(this, "Qur'an Player");
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { if (!playWhenReady) toggle(); }
             @Override public void onPause() { pause(); }
@@ -365,7 +365,7 @@ public class PlayerService extends Service implements
             session.setMetadata(new MediaMetadata.Builder()
                     .putString(MediaMetadata.METADATA_KEY_TITLE, t.title)
                     .putString(MediaMetadata.METADATA_KEY_ARTIST, t.subtitle)
-                    .putString(MediaMetadata.METADATA_KEY_ALBUM, "Quran Player")
+                    .putString(MediaMetadata.METADATA_KEY_ALBUM, "Qur'an Player")
                     .putLong(MediaMetadata.METADATA_KEY_DURATION, getDuration())
                     .build());
         }

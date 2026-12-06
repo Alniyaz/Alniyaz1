@@ -1,8 +1,22 @@
+<!-- Qur'an Player icon: open Qur'an on a rehal (stand) with a Rub el Hizb star -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="24" android:translateY="24" android:scaleX="2.5" android:scaleY="2.5">
-        <path android:fillColor="#F0CF6A" android:pathData="M11.75,3 A9,9 0 1,0 20.43,15.15 A7.5,7.5 0 1,1 11.75,3 Z" />
+    <group android:pivotX="54" android:pivotY="58" android:scaleX="1.12" android:scaleY="1.12">
+        <!-- rehal -->
+        <path android:strokeColor="#B8862A" android:strokeWidth="4.5" android:strokeLineCap="round"
+            android:pathData="M41,70 L67,89 M67,70 L41,89" />
+        <!-- cover -->
+        <path android:fillColor="#B8862A"
+            android:pathData="M54,55 C45,50 35,50 26,53 L26,78 C35,75 45,75 54,80 C63,75 73,75 82,78 L82,53 C73,50 63,50 54,55 Z" />
+        <!-- pages -->
+        <path android:fillColor="#F0CF6A" android:pathData="M53,53 C45,48 37,48 29.5,50.5 L29.5,74.5 C37,72 45,72 53,77 Z" />
+        <path android:fillColor="#FFF3C4" android:pathData="M55,53 C63,48 71,48 78.5,50.5 L78.5,74.5 C71,72 63,72 55,77 Z" />
+        <!-- lines of text -->
+        <path android:strokeColor="#BF0B4D3A" android:strokeWidth="1.6" android:strokeLineCap="round"
+            android:pathData="M34,56 C39,54.5 44,54.5 49,57 M34,61 C39,59.5 44,59.5 49,62 M34,66 C39,64.5 44,64.5 49,67 M59,57 C64,54.5 69,54.5 74,56 M59,62 C64,59.5 69,59.5 74,61 M59,67 C64,64.5 69,64.5 74,66" />
     </group>
+    <!-- Rub el Hizb star -->
     <path android:fillColor="#F0CF6A"
-        android:pathData="M72.00,33.00 L73.70,37.65 L78.66,37.84 L74.76,40.90 L76.11,45.66 L72.00,42.90 L67.89,45.66 L69.24,40.90 L65.34,37.84 L70.30,37.65Z" />
+        android:pathData="M46.5,23.5 L61.5,23.5 L61.5,38.5 L46.5,38.5 Z M54,20.39 L64.61,31 L54,41.61 L43.39,31 Z" />
+    <path android:fillColor="#0B4D3A" android:pathData="M54,27 A4,4 0 1,0 54.01,27 Z" />
 </vector>
